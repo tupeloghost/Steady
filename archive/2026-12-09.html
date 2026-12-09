@@ -1,0 +1,2769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady</title>
+<meta name="description" content="Top stories read across the spectrum, condensed to what every side agrees on.">
+<meta name="robots" content="noindex, nofollow">
+<style>/* ============================================================== Steady, styles */
+
+:root {
+  --paper:      #f8f5ee;
+  --paper-2:    #fdfcf7;
+  --paper-sunk: #f1ede3;
+  --ink:        #1f1e1c;
+  --ink-mid:    #494641;
+  --ink-soft:   #6b675f;
+  --ink-faint:  #99948a;
+  --rule:       #ddd7c9;
+  --rule-soft:  #ebe6d9;
+  --accent:     #3a5750;
+  --accent-soft:#8aa39b;
+  --focus:      #7b968d;
+
+  --flag-bg:    #f4edda;
+  --flag-edge:  #a98d45;
+  --flag-ink:   #6a5518;
+
+  --serif: "Hoefler Text", "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+
+  --measure: 37rem;
+  --gap-xs: 0.375rem;
+  --gap-s:  0.75rem;
+  --gap-m:  1.25rem;
+  --gap-l:  2rem;
+  --gap-xl: 3.5rem;
+}
+
+/* Dark applies when the system asks for it and the reader has not overridden it,
+   or when the reader has chosen it outright. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+--paper:      #14140f;
+    --paper-2:    #1a1a16;
+    --paper-sunk: #1e1e19;
+    --ink:        #eae4d6;
+    --ink-mid:    #b6b0a2;
+    --ink-soft:   #969084;
+    --ink-faint:  #6e6a60;
+    --rule:       #2f2e27;
+    --rule-soft:  #26251f;
+    --accent:     #a6c0b6;
+    --accent-soft:#5c7069;
+    --focus:      #708881;
+
+    --flag-bg:    #221f14;
+    --flag-edge:  #8b7333;
+    --flag-ink:   #dcc491;
+  }
+}
+
+:root[data-theme="dark"] {
+--paper:      #14140f;
+    --paper-2:    #1a1a16;
+    --paper-sunk: #1e1e19;
+    --ink:        #eae4d6;
+    --ink-mid:    #b6b0a2;
+    --ink-soft:   #969084;
+    --ink-faint:  #6e6a60;
+    --rule:       #2f2e27;
+    --rule-soft:  #26251f;
+    --accent:     #a6c0b6;
+    --accent-soft:#5c7069;
+    --focus:      #708881;
+
+    --flag-bg:    #221f14;
+    --flag-edge:  #8b7333;
+    --flag-ink:   #dcc491;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 7rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--serif);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  font-feature-settings: "liga" 1, "kern" 1;
+  hanging-punctuation: first last;
+  text-rendering: optimizeLegibility;
+}
+
+main { max-width: var(--measure); margin: 0 auto; }
+a { color: inherit; }
+::selection { background: var(--paper-sunk); }
+
+/* Small caps set in the text face, which reads as typography rather than as a label. */
+.caps {
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: normal;
+  letter-spacing: 0.1em;
+}
+
+/* ---------------------------------------------------------------------- head */
+
+.masthead {
+  padding: 5.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--ink);
+}
+
+.mission {
+  max-width: 27rem;
+  margin: 1rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+
+.dateline {
+  margin: 1.5rem 0 0;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.16em;
+  font-size: 1rem;
+  color: var(--ink-mid);
+}
+
+.standing {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------- index */
+
+.index {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 3px double var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.index a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.index a:hover { color: var(--ink); border-bottom-color: var(--accent-soft); }
+.index a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.appearance {
+  margin: var(--gap-m) 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.appearance button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 0 1px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid transparent;
+}
+.appearance button:hover { color: var(--ink-soft); }
+.appearance button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.appearance button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent-soft); }
+
+.legend {
+  margin: var(--gap-s) 0 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------------ sections */
+
+.section { margin: var(--gap-xl) 0 0; scroll-margin-top: 1.5rem; }
+
+.section h2 {
+  margin: 0 0 var(--gap-m);
+  font-weight: 400;
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.125rem;
+  text-align: center;
+}
+.section h2::before,
+.section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-lead h2 { color: var(--ink); letter-spacing: 0.26em; }
+.section-lead h2::before,
+.section-lead h2::after { background: var(--accent-soft); }
+
+/* ------------------------------------------------------------------- stories */
+
+.story {
+  padding: var(--gap-l) 0 var(--gap-xl);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.section .story:last-child { border-bottom: 0; }
+
+.story h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+a.headline {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 220ms ease;
+}
+a.headline:hover { background-size: 100% 1px; }
+a.headline:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.summary {
+  margin: var(--gap-s) 0 0;
+  color: var(--ink-mid);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.story-lead { padding-top: var(--gap-m); }
+.story-lead h3 {
+  font-size: clamp(1.75rem, 5.2vw, 2.125rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+.story-lead .summary { font-size: 1.0625rem; }
+
+/* ------------------------------------------------------- tap a story to open */
+
+details.story-more > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  /* undo the small caps link style other summaries use */
+  font: inherit;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+details.story-more > summary::-webkit-details-marker { display: none; }
+details.story-more > summary:hover { color: inherit; }
+details.story-more > summary:hover .headline { color: var(--accent); }
+details.story-more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+
+.story .headline { transition: color 160ms ease; }
+
+.gist {
+  margin: var(--gap-s) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ink-mid);
+}
+.story-lead .gist { font-size: 1.125rem; }
+.gist-credit {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.flag-line {
+  margin: var(--gap-s) 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--flag-edge);
+  font-size: 0.9375rem;
+  color: var(--flag-ink);
+}
+
+.more-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: var(--gap-m);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+.more-cue::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 180ms ease;
+}
+details.story-more[open] .more-cue::after { transform: translateY(0.12rem) rotate(-135deg); }
+.cue-close { display: none; }
+details.story-more[open] .cue-open { display: none; }
+details.story-more[open] .cue-close { display: inline; }
+
+.more-body { margin-top: var(--gap-m); }
+.more-body > :first-child { margin-top: 0; }
+.more-body .brief-diff { margin-bottom: var(--gap-m); }
+.block-outlets { margin-top: var(--gap-m); }
+.block-outlets .original-body { margin-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  details.story-more[open] .more-body { animation: open-up 220ms ease-out; }
+  @keyframes open-up { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------------------------------------------------------------- how sure */
+
+.sure {
+  margin: 0 0 var(--gap-m);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+.sure-label {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.sure-unconfirmed .sure-label, .sure-thin .sure-label { color: var(--flag-edge); }
+
+/* ------------------------------------------------------------- the account */
+
+.account p {
+  margin: 0 0 var(--gap-m);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.account p:last-child { margin-bottom: 0; }
+.account + * { margin-top: var(--gap-l); }
+
+details.sources { margin-top: var(--gap-l); }
+details.sources > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+details.sources > summary::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+details.sources[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+details.sources .original-body { margin-top: var(--gap-s); }
+
+/* -------------------------------------------------------------- the brief */
+
+.brief { margin: var(--gap-s) 0 0; }
+.brief-text { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ink); }
+.story-lead .brief-text { font-size: 1.125rem; }
+.brief-diff { margin: var(--gap-s) 0 0; font-size: 1rem; line-height: 1.7; color: var(--ink-mid); font-style: italic; }
+.brief-credit {
+  margin: var(--gap-xs) 0 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------- the spectrum spread */
+
+.spread {
+  margin: var(--gap-m) 0 0;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+}
+
+.spread-label { display: block; color: var(--ink-faint); margin-bottom: 0.25rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+
+/* A side that did not cover the story is present but faded, so the gap shows. */
+.chip { color: var(--ink-faint); opacity: 0.45; padding-bottom: 1px; }
+.chip.on { color: var(--ink); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent-soft); }
+
+/* ------------------------------------------------------------------ the frame */
+
+.frame { margin: var(--gap-m) 0 0; }
+.block + .block { margin-top: var(--gap-m); }
+
+.more-body h4 {
+  margin: 0 0 var(--gap-s);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+.frame ul { margin: 0; padding: 0; list-style: none; }
+
+/* agreement: the load bearing part, given the most presence */
+.block-agreed {
+  position: relative;
+  padding: var(--gap-m) 0 var(--gap-m) var(--gap-m);
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, var(--paper-2), transparent 72%);
+}
+.block-agreed::after {
+  content: "\201D";
+  position: absolute;
+  top: 0.125rem;
+  right: 0.25rem;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rule);
+  pointer-events: none;
+}
+
+.shared li { margin: 0 0 var(--gap-s); }
+.shared li:last-child { margin-bottom: 0; }
+
+q { quotes: none; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.65; }
+cite {
+  display: block;
+  margin-top: 0.1875rem;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* divergence: set apart so it never reads as part of the agreed account */
+.block-only { padding-left: var(--gap-m); border-left: 2px solid var(--rule); }
+
+.side + .side { margin-top: var(--gap-s); padding-top: var(--gap-s); border-top: 1px solid var(--rule-soft); }
+
+.side-name {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.side-body { margin: 0.25rem 0 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.65; }
+.side-quote { margin: 0.5rem 0 0; }
+
+/* the vocabulary split */
+.framing { margin: 0; }
+.framing dt {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+.framing dd {
+  margin: 0.1875rem 0 var(--gap-s);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.framing dd:last-child { margin-bottom: 0; }
+.framing .who {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.framing b { font-weight: 400; color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent-soft); }
+.framing .sep::before { content: "  ·  "; color: var(--ink-faint); }
+
+/* ----------------------------------------------------------------- the verdict */
+
+.verdict {
+  margin: var(--gap-m) 0 0;
+  padding: var(--gap-s) var(--gap-m) var(--gap-m);
+  background: var(--flag-bg);
+  border-left: 2px solid var(--flag-edge);
+}
+
+.verdict-kicker {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  font-size: 0.875rem;
+  color: var(--flag-edge);
+}
+
+.verdict-title {
+  margin: 0.125rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.32;
+  color: var(--flag-ink);
+}
+
+.verdict-reasoning { margin: 0.375rem 0 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.6; }
+.verdict-by { margin: 0.375rem 0 0; font-style: italic; font-size: 0.875rem; color: var(--ink-faint); }
+.verdict-measured {
+  margin: var(--gap-s) 0 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  color: var(--flag-edge);
+}
+.verdict ul { margin: var(--gap-xs) 0 0; padding-left: 1rem; }
+.verdict li { margin: 0.1875rem 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.6; }
+
+/* ---------------------------------------------------------- side by side list */
+
+details.original { margin: var(--gap-m) 0 0; }
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary:hover { color: var(--ink-soft); border-bottom-color: var(--accent-soft); }
+details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+details[open] > summary { color: var(--ink-soft); }
+
+.original-body {
+  margin: var(--gap-s) 0 0;
+  padding: var(--gap-m);
+  background: var(--paper-sunk);
+}
+
+.camp-group + .camp-group { margin-top: var(--gap-m); }
+
+.also-head {
+  margin: 0 0 var(--gap-xs);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+.original-body ul { margin: 0; padding: 0; list-style: none; }
+.original-body li { margin: 0.4375rem 0; font-size: 0.9375rem; line-height: 1.55; }
+.original-body a { color: var(--ink-mid); text-decoration: none; }
+.original-body a:hover { color: var(--ink); }
+.original-body a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.original-body .who {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------- foot */
+
+.empty { padding: var(--gap-l) 0; color: var(--ink-mid); }
+.empty p { margin: 0; }
+
+.ending {
+  margin: var(--gap-xl) 0 0;
+  padding-top: var(--gap-l);
+  border-top: 3px double var(--rule);
+  color: var(--ink-faint);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  text-align: center;
+}
+.ending p { margin: 0 0 var(--gap-s); }
+.ending strong { font-weight: 400; font-style: italic; color: var(--ink-mid); }
+
+details.colophon { margin-top: var(--gap-l); text-align: left; }
+details.colophon > summary { display: block; text-align: center; border-bottom: 0; }
+details.colophon > summary span { border-bottom: 1px solid var(--rule); }
+details.colophon .body { margin-top: var(--gap-m); line-height: 1.75; }
+details.colophon table { width: 100%; border-collapse: collapse; margin-top: var(--gap-s); }
+details.colophon td {
+  padding: 0.5rem 0.875rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+details.colophon td:first-child { color: var(--ink-mid); white-space: nowrap; }
+.left-out { margin-top: var(--gap-l); }
+
+.lean {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+.review { display: block; margin-top: 0.25rem; color: var(--ink-faint); font-size: 0.8125rem; font-style: italic; }
+
+/* ----------------------------------------------------------------- feedback */
+
+.feedback-link { margin: var(--gap-m) 0 0; }
+.feedback-link a, .feedback-link button {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.feedback-link a:hover, .feedback-link button:hover { color: var(--ink-soft); border-bottom-color: var(--accent-soft); }
+.feedback-link a:focus-visible, .feedback-link button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+button.feedback-button, .feedback-link button { font-family: var(--serif); cursor: pointer; }
+.feedback-link button { background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 1px; }
+
+.feedback-box {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.feedback-box::backdrop { background: rgba(0, 0, 0, 0.45); }
+.feedback-box h2 { margin: 0; font-size: 1.25rem; font-weight: 400; }
+.feedback-about { margin: 0.375rem 0 1rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.feedback-box label { display: block; margin-bottom: 0.375rem; font-size: 1rem; color: var(--ink-mid); }
+.feedback-box textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--serif);
+  resize: vertical;
+}
+.feedback-box textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#feedback-website { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.feedback-status { min-height: 1.5rem; margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--ink-soft); }
+.feedback-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
+.feedback-actions button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: 400 1rem/1 var(--serif);
+  cursor: pointer;
+}
+.feedback-actions button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.feedback-actions button:disabled { opacity: 0.5; cursor: default; }
+.feedback-actions button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Always within reach while reading, and quiet enough not to pull the eye. */
+.feedback-button {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.9375rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+.feedback-button:hover { color: var(--ink); border-color: var(--accent-soft); }
+.feedback-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ archive */
+
+.archive-link { margin-top: var(--gap-m); }
+.archive-link a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.archive-link a:hover { color: var(--ink); border-bottom-color: var(--accent-soft); }
+.archive-link a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.archive-list {
+  margin: var(--gap-l) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px double var(--rule);
+}
+.archive-list li { border-bottom: 1px solid var(--rule-soft); }
+.archive-list a {
+  display: block;
+  padding: 0.875rem 0;
+  text-decoration: none;
+  color: var(--ink-mid);
+  text-align: center;
+}
+.archive-list a:hover { color: var(--ink); }
+.archive-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* -------------------------------------------------------------------- narrow */
+
+@media (max-width: 34rem) {
+  /* Phones: larger type and a little more air, since this is read in a hand. */
+  body { padding: 0 1.125rem 4rem; font-size: 1.125rem; }
+  .masthead { padding-top: 3rem; }
+  .wordmark { font-size: 1.625rem; letter-spacing: 0.3em; text-indent: 0.3em; }
+  .mission { font-size: 1.0625rem; }
+  .story-lead h3 { font-size: 1.625rem; }
+  .story h3 { font-size: 1.375rem; line-height: 1.3; }
+  .gist, .story-lead .gist { font-size: 1.125rem; line-height: 1.7; }
+  .account p { font-size: 1.125rem; line-height: 1.75; }
+  .spread { letter-spacing: 0.05em; }
+  .chips { gap: 0.25rem 0.625rem; }
+  .gist-credit, .spread, .more-cue, details > summary, .index a, .dateline { font-size: 1rem; }
+  q, .verdict li, .framing dd, .original-body li { font-size: 1.0625rem; }
+  .verdict-title { font-size: 1.1875rem; }
+  .block-agreed, .block-only { padding-left: 0.875rem; }
+  .block-agreed::after { display: none; }
+  .original-body { padding: 0.875rem; }
+  .section h2 { letter-spacing: 0.16em; font-size: 1.0625rem; }
+  .more-cue { padding: 0.5rem 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: settle 520ms ease-out both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+
+@media print {
+  .feedback-button, .feedback-link { display: none; }
+  body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; }
+  details { display: none; }
+  .index { border-color: #000; }
+  .verdict { border-left: 2px solid #000; background: #f3f3f3; }
+  .block-agreed { background: none; border-left: 2px solid #000; }
+  .block-agreed::after { display: none; }
+  .section, .story { break-inside: avoid-page; }
+}
+</style>
+<script>
+/* Applied before the page paints, so switching never flashes the other theme.
+   Without JavaScript the control stays hidden and the system setting decides. */
+(function () {
+  // A refresh starts at the top instead of where the reader last was. A link to a
+  // section (the menu) still goes to that section.
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (!location.hash) window.scrollTo(0, 0);
+
+  var KEY = 'steady-theme';
+  var saved;
+  try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+
+  function paint(choice) {
+    var box = document.getElementById('appearance');
+    if (!box) return;
+    box.hidden = false;
+    var buttons = box.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.themeChoice === choice));
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var current = document.documentElement.dataset.theme || 'auto';
+    paint(current);
+    var box = document.getElementById('appearance');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var choice = e.target && e.target.dataset && e.target.dataset.themeChoice;
+      if (!choice) return;
+      if (choice === 'auto') {
+        delete document.documentElement.dataset.theme;
+        try { localStorage.removeItem(KEY); } catch (err) {}
+      } else {
+        document.documentElement.dataset.theme = choice;
+        try { localStorage.setItem(KEY, choice); } catch (err) {}
+      }
+      paint(choice);
+    });
+  });
+})();
+</script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 class="wordmark">Steady</h1>
+      <p class="mission">Each morning, Steady reads the news from the left, the right and everything in between, and tells you what happened in plain, calm words.</p>
+      <p class="dateline">Wednesday, December 9, 2026</p>
+      <p class="standing">Updated once each morning</p>
+      <div class="appearance" id="appearance" hidden>
+        <button type="button" data-theme-choice="auto">auto</button>
+        <button type="button" data-theme-choice="light">light</button>
+        <button type="button" data-theme-choice="dark">dark</button>
+      </div>
+    </header>
+
+    
+    
+    <nav class="index" aria-label="sections in this edition">
+      <a href="#lead">Top stories</a>
+      <a href="#world">The world</a><a href="#nation">The nation</a><a href="#justice">Courts and justice</a><a href="#health">Health</a><a href="#science">Science</a><a href="#climate">Climate and land</a><a href="#technology">Technology</a><a href="#money">Work and money</a><a href="#good">Good news</a>
+    </nav>
+
+    
+    <section class="section section-lead" id="lead">
+      <h2><span>Top stories</span></h2>
+      
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">FBI says Patel back from &#39;counterpart engagements&#39; after reported weekend trip to Russia</h3>
+          <p class="gist">US Attorney General Todd Blanche has confirmed FBI Director Kash Patel&#39;s rare, unannounced visit to Moscow. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 8 outlets: left, center, right, government-funded">
+        <span class="spread-label">Covered by 8 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 8 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>FBI director Kash Patel traveled to Moscow on Sunday and met with Russian officials, according to four sources with knowledge of the matter. <span class="gist-credit">Axios</span> The trip&#39;s purpose remains unclear, but it was the first such trip by the director of the F.B.I. <span class="gist-credit">The New York Times</span> The Associated Press Wednesday confirmed the visit with people familiar with the matter after a previous report by Axios. <span class="gist-credit">The Hill</span></p>
+          <p>Why it matters: This is the first trip to Moscow by an FBI director since Robert Mueller went in 2013. <span class="gist-credit">Axios</span> Federal Security Service director Alexander Bortnikov, according to sources. <span class="gist-credit">The Guardian</span> Two sources confirmed the trip to Fox News before Blanche addressed it at a news conference with Agriculture Secretary Brooke Rollins. <span class="gist-credit">Fox News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (8)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/2026/dec/09/fbi-director-kash-patel-visit-moscow" target="_blank" rel="noopener"><span class="who">The Guardian</span>Kash Patel makes unannounced Moscow trip, first by an FBI director since 2013</a></li>
+              <li><a href="https://www.washingtonpost.com/national-security/2026/12/09/fbi-director-kash-patel-makes-rare-unannounced-trip-russia/" target="_blank" rel="noopener"><span class="who">The Washington Post</span>FBI Director Kash Patel makes rare, unannounced trip to Russia</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/09/us/politics/kash-patel-fbi-russia-visit.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>FBI Director Kash Patel Stops in Russia for a Mystery Visit</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/homenews/administration/6270300-patel-russia-trip-confirmed/" target="_blank" rel="noopener"><span class="who">The Hill</span>FBI chief Patel made undisclosed trip to Russia: Report</a></li>
+              <li><a href="https://www.axios.com/2026/12/09/fbi-director-patel-visits-moscow" target="_blank" rel="noopener"><span class="who">Axios</span>Scoop: FBI director Kash Patel makes an unusual visit to Moscow</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.foxnews.com/politics/fbi-director-kash-patel-made-unannounced-visit-russia-sources" target="_blank" rel="noopener"><span class="who">Fox News</span>FBI Director Kash Patel made unannounced visit to Russia</a></li>
+              <li><a href="https://www.washingtonexaminer.com/news/world/4828835/fbi-kash-patel-russia-trip-counterpart-engagements/" target="_blank" rel="noopener"><span class="who">Washington Examiner</span>FBI says Patel back from &#39;counterpart engagements&#39; after reported weekend trip to Russia</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/news/649897-fbi-chief-russia-visit/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>US confirms FBI chief&#39;s rare visit to Moscow</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20FBI%20says%20Patel%20back%20from%20&#39;counterpart%20engagements&#39;%20after%20reported%20weekend%20trip%20t&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20FBI%20says%20Patel%20back%20from%20&#39;counterpart%20engagements&#39;%20after%20reported%20weekend%20trip%20to%20Russia%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Fed raises rates, sees more to come in &#39;27</h3>
+          <p class="gist">The increase will raise the benchmark federal funds rate range by a quarter point to between 4.00 percent and 4.25 percent. <span class="gist-credit">Breitbart</span></p>
+          
+      <p class="spread" aria-label="Covered by 5 outlets: left, center, right, government-funded">
+        <span class="spread-label">Covered by 5 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 5 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>Trump called higher interest rates &quot;very unfair&quot; and said lower rates would help the government pay down its debt. <span class="gist-credit">BBC</span> The Federal Reserve raised its target interest rate a quarter point Wednesday and released projections showing nearly all of the central bank&#39;s top leaders think at least two more rate hikes will be needed in 2027. <span class="gist-credit">Axios</span> The Federal Reserve raised its benchmark interest rate by a quarter percentage point in an effort to bring rising prices under control, despite. <span class="gist-credit">NPR</span></p>
+          <p>The decision comes amid growing rhetorical pressure from the White House to cut rates. <span class="gist-credit">Al Jazeera</span> Why it matters: Even as President Trump demands lower rates, Fed officials overwhelmingly see a need to tighten monetary policy to bring inflation under control after nearly six years of rapid price increases. <span class="gist-credit">Axios</span> Driving the news: The Federal Open Market Committee unanimously voted to raise its target range to 4% to 4.25%, the second increase this year. <span class="gist-credit">Axios</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (5)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation" target="_blank" rel="noopener"><span class="who">NPR</span>The Federal Reserve raises key interest rate despite pressure from Trump to cut</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Federal Reserve hikes US interest rate and signals further rises likely in 2027</a></li>
+              <li><a href="https://www.axios.com/2026/12/09/fed-rates-warsh-trump" target="_blank" rel="noopener"><span class="who">Axios</span>Fed raises rates, sees more to come in &#39;27</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/economy/2026/12/09/federal-reserve-raises-rates-by-a-quarter-point/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Federal Reserve Raises Rates By A Quarter Point</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>US Federal Reserve raises interest rates in final meeting of the year</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Fed%20raises%20rates%2C%20sees%20more%20to%20come%20in%20&#39;27&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Fed%20raises%20rates%2C%20sees%20more%20to%20come%20in%20&#39;27%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Iran-Backed Houthi Terrorists Hit Saudi Arabia&#39;s Kingdom Tower in Riyadh, Injuring 13</h3>
+          <p class="gist">A projectile struck Riyadh&#39;s Kingdom Tower hours after Yemen&#39;s Houthis threatened to target the Saudi skyscraper, AFP reports. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 5 outlets: center, right, government-funded">
+        <span class="spread-label">Covered by 5 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 5 outlets across the center and right.</p>
+          
+        <div class="account">
+          <p>Yemen&#39;s Iran-backed Houthi rebels warned they were preparing to strike the Kingdom Tower before the attack on Tuesday night. <span class="gist-credit">BBC</span> Footage shows flames and smoke billowing from Riyadh&#39;s Kingdom Tower. <span class="gist-credit">RT</span> The Kingdom Tower has become the latest target in a series of Houthi attacks on key Saudi Arabian infrastructure. <span class="gist-credit">Deutsche Welle</span></p>
+          <p>As Houthi strikes on Saudi Arabia intensify, misleading videos are spreading widely on social media, with some even making their way into international news coverage. <span class="gist-credit">France 24</span> Thirteen people were injured in the strike. <span class="gist-credit">Breitbart</span> From AI-generated footage of Riyadh&#39;s Al Faisaliah Tower on fire to recycled images of a market explosion and video game footage of a plane crash, misleading images are being used to both exaggerate and downplay the damage caused by the attacks. <span class="gist-credit">France 24</span></p>
+        </div>
+          
+          
+          
+        <div class="block block-framing">
+          <h4>Same thing, different words</h4>
+          <dl class="framing">
+            <dt>armed groups</dt>
+            <dd><span class="who">the center</span> <b>rebel</b><span class="sep"></span><span class="who">the right</span> <b>terrorist</b></dd>
+            <dt>military strikes</dt>
+            <dd><span class="who">the center</span> <b>strike</b> <b>attack</b><span class="sep"></span><span class="who">the right</span> <b>strike</b><span class="sep"></span><span class="who">government-funded outlets</span> <b>attack</b> <b>strike</b></dd>
+          </dl>
+        </div>
+          
+        <details class="sources">
+          <summary>Sources (5)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cr782q4gv2glo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/europe/2026/12/09/houthis-hit-saudi-arabias-kingdom-tower-in-riyadh-injuring-13/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Iran-Backed Houthi Terrorists Hit Saudi Arabia&#39;s Kingdom Tower in Riyadh, Injuring 13</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/news/649844-saudi-skyscraper-hit-houthis/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Iconic Saudi skyscraper hit after Houthi threat (VIDEOS)</a></li>
+              <li><a href="https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener"><span class="who">Deutsche Welle</span>Houthis hit Saudi Arabia&#39;s iconic Kingdom Tower, 13 injuries reported</a></li>
+              <li><a href="https://www.france24.com/en/tv-shows/truth-or-fake/20261209-houthi-strikes-on-saudi-arabia-fake-videos-of-real-attacks-go-viral" target="_blank" rel="noopener"><span class="who">France 24</span>Houthi strikes on Saudi Arabia: Fake videos of real attacks go viral</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Iran-Backed%20Houthi%20Terrorists%20Hit%20Saudi%20Arabia&#39;s%20Kingdom%20Tower%20in%20Riyadh%2C%20Injuri&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Iran-Backed%20Houthi%20Terrorists%20Hit%20Saudi%20Arabia&#39;s%20Kingdom%20Tower%20in%20Riyadh%2C%20Injuring%2013%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    
+    <section class="section" id="world">
+      <h2><span>The world</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Disgraced Alpha Male Andrew Tate Hit With New Child Sex Charges</h3>
+          <p class="gist">U.K. prosecutors hit disgraced manosphere influencer Andrew Tate with four new criminal charges Wednesday over alleged sexual activity with a 15-year-old girl. <span class="gist-credit">The Daily Wire</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: right, government-funded">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Andrew Tate and his brother Tristan are jailed in US, fighting extradition to UK to face charges including rape. <span class="gist-credit">Al Jazeera</span> The Crown Prosecution Service said the alleged offenses date back to 2012. <span class="gist-credit">The Daily Wire</span> In addition to the four new charges, Tate faces 42 counts in the UK including for rape, prostitution and extreme pornography. <span class="gist-credit">France 24</span></p>
+          <p>Across the pond, the former kickboxer already faces 42 charges in Britain, including 10 ​counts of rape. <span class="gist-credit">The Daily Wire</span> Police throughout the investigation and concluded there was sufficient evidence and that it was in the public interest to bring further charges. <span class="gist-credit">The Daily Wire</span> &quot;These are serious charges, and we will continue to closely liaise with the Department of Justice as we seek to extradite Andrew and Tristan Tate,&quot; McHaffie said. <span class="gist-credit">The Daily Wire</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.dailywire.com/news/disgraced-alpha-male-andrew-tate-hit-with-new-child-sex-charges" target="_blank" rel="noopener"><span class="who">The Daily Wire</span>Disgraced &#39;Alpha Male&#39; Andrew Tate Hit With New Child Sex Charges</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/news/2026/12/9/manosphere-influencer-andrew-tate-faces-4-new-counts-of-sex-offence-charges?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Manosphere influencer Andrew Tate faces four new sex-offence charges</a></li>
+              <li><a href="https://www.france24.com/en/europe/20261209-uk-police-charge-misogynist-influencer-andrew-tate-with-four-new-counts-of-sexual-activity" target="_blank" rel="noopener"><span class="who">France 24</span>UK prosecutors charge Andrew Tate with four new counts of sexual activity with a minor</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Disgraced%20Alpha%20Male%20Andrew%20Tate%20Hit%20With%20New%20Child%20Sex%20Charges&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Disgraced%20Alpha%20Male%20Andrew%20Tate%20Hit%20With%20New%20Child%20Sex%20Charges%0ASection%3A%20The%20world%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Israel&#39;s Eisenkot set to oust Netanyahu after sealing deal with ultra-Orthodox party</h3>
+          <p class="gist">Israel&#39;s ​ex-military chief Gadi Eisenkot appeared set to oust Prime Minister Benjamin Netanyahu in a key vote in parliament this week after clinching a coalition deal on Wednesday with an ultra-Orthodox Jewish party to join his emerging government. <span class="gist-credit">France 24</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: center, government-funded">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>The opposition leader needs a simple majority in a confidence vote currently scheduled for Thursday to succeed Prime Minister Benjamin Netanyahu. <span class="gist-credit">BBC</span> France 24&#39;s Noga Tarnopolsky has the latest. <span class="gist-credit">France 24</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Israel&#39;s Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.france24.com/en/video/20261209-israel-s-eisenkot-set-to-oust-netanyahu-after-sealing-deal-with-ultra-orthodox-party" target="_blank" rel="noopener"><span class="who">France 24</span>Israel&#39;s Eisenkot set to oust Netanyahu after sealing deal with ultra-Orthodox party</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Israel&#39;s%20Eisenkot%20set%20to%20oust%20Netanyahu%20after%20sealing%20deal%20with%20ultra-Orthodox%20p&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Israel&#39;s%20Eisenkot%20set%20to%20oust%20Netanyahu%20after%20sealing%20deal%20with%20ultra-Orthodox%20party%0ASection%3A%20The%20world%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Zimbabwe brings home remains of 12 people from Britain</h3>
+          <p class="gist">Officials are checking archives and consulting traditional leaders to identify the dead, home affairs and cultural heritage minister Kazembe Kazembe said Zimbabwe has recovered the colonial-era remains of 12 people from the United Kingdom, Home Affairs and Cultural Heritage Minister Kazembe Kazembe said in a statement on Monday. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: center, government-funded">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Their findings will guide decisions on where the remains should be laid to rest, and traditional rites will take place after the research is complete, he added. <span class="gist-credit">RT</span> The remains were repatriated on November 1. <span class="gist-credit">RT</span></p>
+          <p>&quot;This development marks an important milestone in our collective efforts to restore the dignity of our ancestors and reclaim Zimbabwe&#39;s cultural heritage,&quot; Kazembe stated. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cv4gn0zj4zelo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Zimbabwe brings home remains of 12 ancestors from UK</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/africa/649860-zimbabwe-brings-home-remains/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Zimbabwe brings home remains of 12 people from Britain</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Zimbabwe%20brings%20home%20remains%20of%2012%20people%20from%20Britain&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Zimbabwe%20brings%20home%20remains%20of%2012%20people%20from%20Britain%0ASection%3A%20The%20world%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">TikTok first company to be fined under Australia&#39;s social media ban</h3>
+          <p class="gist">In a world-first social media ban, countries globally pattern after Australia&#39;s move. <span class="gist-credit">Al Jazeera</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: center, government-funded">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>The firm failed to hand over documents as Australia investigates breaches of its law, the government says. <span class="gist-credit">BBC</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>TikTok first company to be fined under Australia&#39;s social media ban</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/news/2026/12/9/one-year-on-has-australias-social-media-ban-for-under-16s-worked?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>One year on, has Australia&#39;s social media ban for under-16s worked?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20TikTok%20first%20company%20to%20be%20fined%20under%20Australia&#39;s%20social%20media%20ban&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20TikTok%20first%20company%20to%20be%20fined%20under%20Australia&#39;s%20social%20media%20ban%0ASection%3A%20The%20world%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Rubio on Israel&#39;s new government: &#39;We can&#39;t prejudge it&#39;</h3>
+          <p class="gist">Israeli Prime Minister Benjamin Netanyahu was defeated in the recent Knesset elections and opposition leader Gadi Eisenkot is expected to form a new government as soon as this week. <span class="gist-credit">Just the News</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: center, right">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Gadi Eisenkot says he is ready to form the next government, but there are still a number of hurdles to clear. <span class="gist-credit">BBC</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cmkgv00kdye3o?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Israel is on the verge of a new government. What next?</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://justthenews.com/government/security/rubio-israels-new-government-we-cant-prejudge-it?utm_source=justthenews.com&amp;amp;utm_medium=feed&amp;amp;utm_campaign=external-news-aggregators" target="_blank" rel="noopener"><span class="who">Just the News</span>Rubio on Israel&#39;s new government: &#39;We can&#39;t prejudge it&#39;</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Rubio%20on%20Israel&#39;s%20new%20government%3A%20&#39;We%20can&#39;t%20prejudge%20it&#39;&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Rubio%20on%20Israel&#39;s%20new%20government%3A%20&#39;We%20can&#39;t%20prejudge%20it&#39;%0ASection%3A%20The%20world%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="nation">
+      <h2><span>The nation</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">House passes bill to avert government shutdown</h3>
+          <p class="gist">The House passed a short-term government funding bill Wednesday, moving ahead with its own plan to avert a shutdown ahead of Friday&#39;s deadline. <span class="gist-credit">Axios</span></p>
+          
+      <p class="spread" aria-label="Covered by 6 outlets: left, center, right, government-funded">
+        <span class="spread-label">Covered by 6 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 6 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>Measure passes in House of Representatives by a bipartisan 344-74 vote but its fate in Senate remains unclear. <span class="gist-credit">The Guardian</span> The House approved a measure to fund the government through March, but the Senate was still hoping to move a different one including a big year-end policy package. <span class="gist-credit">The New York Times</span> Unclear if measure, which does not include limits on Iran war funding, will proceed in Senate before Friday deadline. <span class="gist-credit">Al Jazeera</span></p>
+          <p>Why it matters: House and Senate Republican leaders are pursuing competing plans with just two days until government funding is set to lapse, and neither wants to be jammed by the other. <span class="gist-credit">Axios</span> The House proposal, released by Appropriations Committee Chairman Tom Cole (R-OK), would fund most government operations through March 19, 2027, while providing full-year funding for military construction, the Department of Veterans Affairs, and the legislative branch. <span class="gist-credit">The Daily Wire</span> 11 deadline, it would keep government funding at current levels and attach full-year appropriations measures for the legislative branch, military construction and Veterans Affairs, and related agencies. <span class="gist-credit">Just the News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (6)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/2026/dec/09/house-government-funding-bill" target="_blank" rel="noopener"><span class="who">The Guardian</span>US House approves stopgap funding measure to avert government shutdown</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/09/us/politics/house-spending-bill.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>House Passes Bill to Avert Government Shutdown, but a Deal Is Elusive</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.axios.com/2026/12/09/government-shutdown-house-vote-spending-bill" target="_blank" rel="noopener"><span class="who">Axios</span>House passes bill to avert government shutdown</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.dailywire.com/news/house-republicans-make-their-move-to-avert-a-weekend-shutdown" target="_blank" rel="noopener"><span class="who">The Daily Wire</span>House Republicans Make Their Move To Avert A Weekend Shutdown</a></li>
+              <li><a href="https://justthenews.com/government/congress/house-passes-short-term-measure-avoid-government-shutdown-now-heads-senate?utm_source=justthenews.com&amp;amp;utm_medium=feed&amp;amp;utm_campaign=external-news-aggregators" target="_blank" rel="noopener"><span class="who">Just the News</span>House passes short-term measure to avoid government shutdown, now heads to Senate</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>US House passes stopgap funding bill as government shutdown looms</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20House%20passes%20bill%20to%20avert%20government%20shutdown&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20House%20passes%20bill%20to%20avert%20government%20shutdown%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Diana&#39;s revenge dress sold for recording-setting $5.8m at New York City auction</h3>
+          <p class="gist">The sale will break the previous record set by Marilyn Monroe&#39;s 1962 Jean Louis gown, which sold for $4.81m in 2016 Diana&#39;s &#39;revenge dress&#39; sells at New York City auction for a record $5.8m.. <span class="gist-credit">The Guardian</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: left, center, government-funded">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 4 outlets across the left and center.</p>
+          
+        <div class="account">
+          <p>The late princess wore the evening dress to a dinner after then-Prince Charles publicly admitted to an affair during their marriage. <span class="gist-credit">BBC</span> Kieran Doherty / Reuters An anonymous buyer has shelled out $5.8 million for the &quot;revenge dress&quot; Princess Diana wore the night her estranged husband, then-Prince Charles, admitted to adultery in a televised interview. <span class="gist-credit">The Daily Beast</span> Vogue reports that the dress&#39;s new owner paid an estimated $7.2 million in total after buyer&#39;s fees. <span class="gist-credit">The Daily Beast</span></p>
+          <p>The winning bid blew past Sotheby&#39;s estimate of $150,000 to $300,000 for Diana&#39;s off-the-shoulder black silk gown, designed by Christina Stambolian. <span class="gist-credit">The Daily Beast</span> It last sold at a Christie&#39;s charity auction in 1997 for roughly $74,000. <span class="gist-credit">The Daily Beast</span> &quot;This is not simply a dress worn by Diana,&quot; Morgane Halimi, Sotheby&#39;s global head of handbags and fashion, said in a blog post. <span class="gist-credit">The Daily Beast</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.thedailybeast.com/princess-dianas-revenge-dress-sells-for-record-breaking-sum" target="_blank" rel="noopener"><span class="who">The Daily Beast</span>Princess Diana&#39;s &#39;Revenge Dress&#39; Sells for Record-Breaking Sum</a></li>
+              <li><a href="https://www.theguardian.com/us-news/video/2026/dec/09/princess-dianas-revenge-dress-at-new-york-city-auction-video" target="_blank" rel="noopener"><span class="who">The Guardian</span>Diana&#39;s &#39;revenge dress&#39; sold for recording-setting $5.8m at New York City auction - video</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cq8e083wdly0o?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Diana&#39;s iconic &#39;revenge dress&#39; sells for $5.8m at New York auction</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/9/princess-dianas-revenge-dress-sells-for-7-2m-setting-a-world-record?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Princess Diana&#39;s &#39;revenge dress&#39; sells for $7.2m, setting a world record</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Diana&#39;s%20revenge%20dress%20sold%20for%20recording-setting%20%245.8m%20at%20New%20York%20City%20auction&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Diana&#39;s%20revenge%20dress%20sold%20for%20recording-setting%20%245.8m%20at%20New%20York%20City%20auction%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">McConnell delivers Senate floor speech for first time in months, speaking from wheelchair</h3>
+          <p class="gist">Senator Mitch McConnell spoke on the Senate floor on 9 December for the first time since he was hospitalized in June. <span class="gist-credit">The Guardian</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: left, center, right">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 4 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>The longtime senator&#39;s extended absence earlier this year provoked speculation about his health. <span class="gist-credit">BBC</span> , spoke on the Senate floor from a wheelchair Wednesday, the first time he has publicly spoken in months. <span class="gist-credit">Fox News</span> McConnell, who hadn&#39;t spoken publicly since September when he returned to the U.S. Capitol after a monthslong absence and hospitalization, praised Sen. John Barrasso, R-Wyo. <span class="gist-credit">Fox News</span></p>
+          <p>&quot;Listening from above or people watching on television think that all friends are good friends,&quot; McConnell said, adding, &quot;When senators typically say, &#39;My good friend from this state or that state,&#39; it&#39;s not true. <span class="gist-credit">Fox News</span> &quot;And so it&#39;s with particular appreciation that I had the opportunity this morning to listen to my good friend John Barrasso size up my service over the years,&quot; McConnell continued. <span class="gist-credit">Fox News</span> MITCH MCCONNELL SWARMED BY Security AS Reporter Pleads: &#39;CAN YOU SAY A Word FOR US? <span class="gist-credit">Fox News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/video/2026/dec/09/mitch-mcconnell-speaks-on-senate-floor-for-first-time-since-hospitalization-video" target="_blank" rel="noopener"><span class="who">The Guardian</span>Mitch McConnell speaks on Senate floor for first time since hospitalization – video</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/videos/c3pw4p4e8wwdo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Mitch McConnell makes first Senate speech since medical leave</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.foxnews.com/politics/mcconnell-delivers-senate-floor-speech-first-time-months-speaking-from-wheelchair" target="_blank" rel="noopener"><span class="who">Fox News</span>McConnell delivers Senate floor speech for first time in months, speaking from wheelchair</a></li>
+              <li><a href="https://www.breitbart.com/politics/2026/12/09/elder-abuse-mumbling-mitch-mcconnell-speaks-on-senate-floor-for-first-time-since-hospitalization/" target="_blank" rel="noopener"><span class="who">Breitbart</span>&#39;Elder Abuse&#39;: Mumbling Mitch McConnell Speaks on Senate Floor for First Time Since Hospitalization</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20McConnell%20delivers%20Senate%20floor%20speech%20for%20first%20time%20in%20months%2C%20speaking%20from%20w&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20McConnell%20delivers%20Senate%20floor%20speech%20for%20first%20time%20in%20months%2C%20speaking%20from%20wheelchair%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Delaware library shushes Biden foundation&#39;s proposal to house presidential collection</h3>
+          <p class="gist">The Wilmington Public Library board says news of the Joe &amp; Jill Biden Presidential Center shocked it and asks the Biden Foundation to pick a new site. <span class="gist-credit">Fox News</span></p>
+          
+      <p class="spread" aria-label="Covered by 6 outlets: left, right">
+        <span class="spread-label">Covered by 6 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 6 outlets across the left and right.</p>
+          
+        <div class="account">
+          <p>A library in Delaware is calling for city officials to find another location to house former. <span class="gist-credit">Breitbart</span> The board said they were aware of the foundation&#39;s interest and were engaging in what they believed to be &quot;good-faith discussions&quot; with the Joe &amp; Jill Biden Foundation over the library&#39;s use, but was not aware the library was chosen until news reports. <span class="gist-credit">Just the News</span> , announced that the former president&#39;s library foundation had settled on the city&#39;s public library as a site, that institution&#39;s board expressed opposition. <span class="gist-credit">The New York Times</span></p>
+          <p>The board claimed that, while it was discussing the possibility of hosting a Biden center at the library&#39;s famed Rodney Square location, it had not formally agreed to do so and was surprised when the city made the announcement on Monday. <span class="gist-credit">Fox News</span> BIDEN Library Nears Site Decision AS Fundraising TRAILS Ambitions: Report &quot;The proposed Biden Center on Rodney Square is not a fait accompli. <span class="gist-credit">Fox News</span> The Wilmington Institute Free Library has not agreed to vacate the building or surrender its rights. <span class="gist-credit">Fox News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (6)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/2026/dec/09/delaware-joe-biden-presidential-library" target="_blank" rel="noopener"><span class="who">The Guardian</span>Delaware library shushes Biden foundation&#39;s proposal to house presidential collection</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/08/us/politics/biden-presidential-library-wilmington.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Plan for Biden Presidential Center Meets Pushback From Wilmington Library</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.foxnews.com/politics/delaware-site-picked-host-biden-presidential-library-asks-not-be-chosen" target="_blank" rel="noopener"><span class="who">Fox News</span>Delaware site picked to host Biden presidential library asks not to be chosen</a></li>
+              <li><a href="https://nypost.com/2026/12/09/us-news/biden-foundation-disappointed-with-historic-delaware-librarys-pushback-against-takeover-attempt/" target="_blank" rel="noopener"><span class="who">New York Post</span>Biden Foundation &#39;disappointed&#39; with historic Delaware library&#39;s pushback against takeover attempt</a></li>
+              <li><a href="https://www.breitbart.com/politics/2026/12/09/delaware-public-library-requests-city-officials-find-another-location-biden-presidential-library/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Delaware Public Library Requests City Officials to Find Another Location for Biden Presidential Library</a></li>
+              <li><a href="https://justthenews.com/nation/states/wilmington-library-urges-officials-find-another-place-bidens-presidential-center?utm_source=justthenews.com&amp;amp;utm_medium=feed&amp;amp;utm_campaign=external-news-aggregators" target="_blank" rel="noopener"><span class="who">Just the News</span>Wilmington Library urges officials to find another place for Biden&#39;s presidential center</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Delaware%20library%20shushes%20Biden%20foundation&#39;s%20proposal%20to%20house%20presidential%20colle&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Delaware%20library%20shushes%20Biden%20foundation&#39;s%20proposal%20to%20house%20presidential%20collection%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">House Republicans block Green&#39;s effort to impeach Trump</h3>
+          <p class="gist">Trump failed in the House on Wednesday, after 18 Democrats joined all Republicans to block the measure from coming to the floor. <span class="gist-credit">Washington Examiner</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, center, right">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>Rep. Al Green (D-Texas), who lost a primary reelection bid earlier this year, has sought to impeach. <span class="gist-credit">The Washington Post</span> The final vote on the motion to table this impeachment resolution was 232-149, with 18 Democrats joining Republicans to support the motion. <span class="gist-credit">The Hill</span> Trump a total of nine times. <span class="gist-credit">The Washington Post</span></p>
+          <p>Green sought to impeach the president on three articles, charging. <span class="gist-credit">Washington Examiner</span> Trump with violating the War Powers Resolution with his administration&#39;s offensive actions against Iran. <span class="gist-credit">Washington Examiner</span> Green&#39;s impeachment effort mirrored articles filed against War Secretary Pete Hegseth by Rep. Thomas Massie (R-KY) in November that Democrats overwhelmingly supported. <span class="gist-credit">Washington Examiner</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.washingtonpost.com/politics/2026/12/09/house-tables-democratic-lawmakers-final-effort-impeach-trump/" target="_blank" rel="noopener"><span class="who">The Washington Post</span>House tables Democratic lawmaker&#39;s final effort to impeach Trump</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/homenews/house/6270291-green-trump-impeachment-motion-fails/" target="_blank" rel="noopener"><span class="who">The Hill</span>House Republicans block Green&#39;s effort to impeach Trump</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.washingtonexaminer.com/news/house/4828708/house-votes-kill-trump-impeachment/" target="_blank" rel="noopener"><span class="who">Washington Examiner</span>House votes to kill Trump impeachment articles</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20House%20Republicans%20block%20Green&#39;s%20effort%20to%20impeach%20Trump&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20House%20Republicans%20block%20Green&#39;s%20effort%20to%20impeach%20Trump%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Rubio says Zelenskyy ungrateful over claims Trump doesn&#39;t want Ukraine to win</h3>
+          <p class="gist">Why Zelenskyy doesn&#39;t think Trump wants Ukraine to win lead image. <span class="gist-credit">Politico</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, right, government-funded">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and right.</p>
+          
+        <div class="account">
+          <p>Secretary of State Marco Rubio called Ukrainian. <span class="gist-credit">Fox News</span> President Volodymyr Zelenskyy &quot;ungrateful&quot; on Wednesday after the Ukrainian leader stated he believes. <span class="gist-credit">Fox News</span> President Zelenskyy&#39;s criticism of Trump &#39;ungreatful&#39;. <span class="gist-credit">Al Jazeera</span></p>
+          <p>President Zelenskyy has said about our president and our country, I think it&#39;s an ungrateful statement. <span class="gist-credit">Fox News</span> The United States has provided more assistance to Ukraine than any country in the world,&quot; Rubio said during a State Department press conference. <span class="gist-credit">Fox News</span> &quot;Ukraine, as a sovereign nation-state, would not exist were it not for the support of the United States under the previous administration, the current administration, and the first. <span class="gist-credit">Fox News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.politico.com/video/2026/12/09/why-zelenskyy-doesnt-think-trump-wants-ukraine-to-win-2251490" target="_blank" rel="noopener"><span class="who">Politico</span>Why Zelenskyy doesn&#39;t think Trump wants Ukraine to win</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.foxnews.com/politics/rubio-says-zelenskyy-ungrateful-claims-trump-doesnt-want-ukraine-win" target="_blank" rel="noopener"><span class="who">Fox News</span>Rubio says Zelenskyy &#39;ungrateful&#39; over claims Trump doesn&#39;t want Ukraine to win</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Rubio urges Zelenskyy to show US &#39;gratitude&#39; after Trump remarks</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Rubio%20says%20Zelenskyy%20ungrateful%20over%20claims%20Trump%20doesn&#39;t%20want%20Ukraine%20to%20win&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Rubio%20says%20Zelenskyy%20ungrateful%20over%20claims%20Trump%20doesn&#39;t%20want%20Ukraine%20to%20win%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="justice">
+      <h2><span>Courts and justice</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Supreme Court appears divided over deportations of noncitizens to third countries</h3>
+          <p class="gist">The Supreme Court weighed Trump&#39;s third-country deportations as justices pressed the Department of Homeland Security over its 24-hour notice rule. <span class="gist-credit">Fox News</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, right">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and right.</p>
+          
+        <div class="account">
+          <p>Photo Illustration by Thomas Levinson/The Daily Beast/Getty. <span class="gist-credit">The Daily Beast</span> A majority of the justices questioned whether migrants were provided enough notice before the Trump administration sent them to third countries. <span class="gist-credit">The New York Times</span> At issue is whether the Trump administration violated the law when it removed thousands of noncitizens to places overseas where they have no personal ties, so-called third countries. <span class="gist-credit">Fox News</span></p>
+          <p>The country&#39;s highest court heard arguments on Wednesday about the program to deport migrants to third countries. <span class="gist-credit">The Daily Beast</span> Immigration lawyers and advocates have argued the program gave them little notice or the opportunity to challenge those removals, which is the heart of the challenge before the court. <span class="gist-credit">The Daily Beast</span> Federal Appeals Court Deals Blow TO TRUMP Deportation Agenda But human rights and immigrant rights groups say many of those deported continue living in a legal limbo, imprisoned in a strange land without the financial resources, language skills, or knowledge of their options to secure release. <span class="gist-credit">Fox News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.thedailybeast.com/trumps-scotus-justices-lash-out-over-ice-deportations" target="_blank" rel="noopener"><span class="who">The Daily Beast</span>Trump&#39;s SCOTUS Justices Lash Out Over ICE Deportations</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/09/us/politics/supreme-court-third-country-deportations.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Supreme Court Justices Appear Skeptical of Trump&#39;s Third-Country Deportation Process</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.foxnews.com/politics/supreme-court-appears-divided-over-deportations-noncitizens-third-countries" target="_blank" rel="noopener"><span class="who">Fox News</span>Supreme Court appears divided over deportations of noncitizens to third countries</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Supreme%20Court%20appears%20divided%20over%20deportations%20of%20noncitizens%20to%20third%20countrie&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Supreme%20Court%20appears%20divided%20over%20deportations%20of%20noncitizens%20to%20third%20countries%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Family of murdered teen drops civil suit against singer D4vd</h3>
+          <p class="gist">The family of 14-year-old Celeste Rivas Hernandez have dropped their wrongful death lawsuit against D4vd, a pop singer who prosecutors say killed the teenager, court records show. <span class="gist-credit">The Guardian</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: left, center">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>The parents of Celeste Rivas Hernandez say they will focus on the criminal trial of D4vd, the former rising star accused of her murder. <span class="gist-credit">The Guardian</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/2026/dec/09/family-of-murdered-teen-drops-d4vd-civil-suit" target="_blank" rel="noopener"><span class="who">The Guardian</span>Family of murdered teen drops civil suit against singer D4vd</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cq0l32d8d664o?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Family of 14-year-old girl found dead in D4vd&#39;s car drop lawsuit against singer</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Family%20of%20murdered%20teen%20drops%20civil%20suit%20against%20singer%20D4vd&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Family%20of%20murdered%20teen%20drops%20civil%20suit%20against%20singer%20D4vd%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Canadian Fraudster Who Posed as Pilot for 245 Free Flights Gets 6 Months in U.S. Prison</h3>
+          <p class="gist">A Hawaii judge on Tuesday sentenced a Canadian former flight attendant to six months in a federal prison for pretending to be a pilot in a scheme that saw him get 245 free flights from U.S. carriers over the span of four years. <span class="gist-credit">Breitbart</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: left, right">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.nytimes.com/2026/12/08/us/flight-attendant-sentence-fraud-canada-us-airlines.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Man Who Posed as Pilot for 245 Free Flights Gets 6 Months in Prison</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/europe/2026/12/09/canada-man-who-posed-as-pilot-to-get-free-flights-sentenced-to-six-months-in-u-s-prison/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Canadian Fraudster Who Posed as Pilot for 245 Free Flights Gets 6 Months in U.S. Prison</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Canadian%20Fraudster%20Who%20Posed%20as%20Pilot%20for%20245%20Free%20Flights%20Gets%206%20Months%20in%20U.S.&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Canadian%20Fraudster%20Who%20Posed%20as%20Pilot%20for%20245%20Free%20Flights%20Gets%206%20Months%20in%20U.S.%20Prison%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="health">
+      <h2><span>Health</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Telehealth Is a Boon for Older Patients, but Will It Get Taken Away</h3>
+          <p class="gist">Federal policies on virtual medical care aren&#39;t permanent, which can leave some users in the lurch. <span class="gist-credit">KFF Health News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>In 2022, Christine Strobert, a retired bank manager in Watertown, New York, received a diagnosis nobody wants: cancer. <span class="gist-credit">KFF Health News</span> She had a chordoma, a rare and life-threatening tumor, growing in her lower spine. <span class="gist-credit">KFF Health News</span></p>
+          <p>Her weekly visits with her physical therapist take place via telehealth, using video calls. <span class="gist-credit">KFF Health News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://kffhealthnews.org/aging/telehealth-telemedicine-older-patients-virtual-care-congress-authorization-new-old-age/" target="_blank" rel="noopener"><span class="who">KFF Health News</span>Telehealth Is a Boon for Older Patients, but Will It Get Taken Away?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Telehealth%20Is%20a%20Boon%20for%20Older%20Patients%2C%20but%20Will%20It%20Get%20Taken%20Away&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Telehealth%20Is%20a%20Boon%20for%20Older%20Patients%2C%20but%20Will%20It%20Get%20Taken%20Away%0ASection%3A%20Health%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">ACA Sign-Ups Expected To Decline Again With Enrollees Encountering New Hurdles</h3>
+          <p class="gist">Those challenges, combined with another year of premium hikes, have led to projections that the number of people who opt for Affordable Care Act coverage is likely to be smaller this open enrollment season. <span class="gist-credit">KFF Health News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>Sign-ups for Affordable Care Act plans on the federal healthcare. <span class="gist-credit">KFF Health News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://kffhealthnews.org/insurance/obamacare-aca-marketplace-open-enrollment-new-rules-proof-identity/" target="_blank" rel="noopener"><span class="who">KFF Health News</span>ACA Sign-Ups Expected To Decline Again With Enrollees Encountering New Hurdles</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20ACA%20Sign-Ups%20Expected%20To%20Decline%20Again%20With%20Enrollees%20Encountering%20New%20Hurdles&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20ACA%20Sign-Ups%20Expected%20To%20Decline%20Again%20With%20Enrollees%20Encountering%20New%20Hurdles%0ASection%3A%20Health%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Families of Trans Children and Teens Adrift Amid Shifting Landscape</h3>
+          <p class="gist">Major pediatric hospitals have halted gender treatments, citing pressure from the Trump administration. Some parents say the clear guidance they once got from doctors feels murkier now. <span class="gist-credit">The New York Times</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: left">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.nytimes.com/2026/12/09/us/transgender-children-teens-medical-treatment.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Families of Trans Children and Teens Adrift Amid Shifting Landscape</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Families%20of%20Trans%20Children%20and%20Teens%20Adrift%20Amid%20Shifting%20Landscape&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Families%20of%20Trans%20Children%20and%20Teens%20Adrift%20Amid%20Shifting%20Landscape%0ASection%3A%20Health%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="science">
+      <h2><span>Science</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</h3>
+          <p class="gist">A pair of breakthroughs have revived a dormant area of mathematical physics. Now the researchers working to keep up are reinventing the way they work as they go. <span class="gist-credit">Quanta</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>Everything you see around you, every speck of matter and every glint of light, is a ripple in a quantum field. <span class="gist-credit">Quanta</span> Physicists got an early glimpse into the realm of fields in the 1850s, when Michael Faraday saw the effects of one with his own eyes. <span class="gist-credit">Quanta</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener"><span class="who">Quanta</span>AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20AI%20Comes%20for%20Quantum%20Field%20Theory%2C%20Partially%20Solving%20Yang-Mills%20Millennium%20Probl&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20AI%20Comes%20for%20Quantum%20Field%20Theory%2C%20Partially%20Solving%20Yang-Mills%20Millennium%20Problem%0ASection%3A%20Science%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Using apps to detect skin cancer</h3>
+          <p class="gist">A study of 10 AI-based skin-scanning apps reveal they cannot reliably tell whether a suspicious-looking mole is cancerous or benign. <span class="gist-credit">Science News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.sciencenews.org/article/apps-skin-cancer-scan-ai-mole-benign" target="_blank" rel="noopener"><span class="who">Science News</span>Using apps to detect skin cancer? Proceed with caution</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Using%20apps%20to%20detect%20skin%20cancer&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Using%20apps%20to%20detect%20skin%20cancer%0ASection%3A%20Science%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Carrier snails are picky decorators</h3>
+          <p class="gist">Captured carrier snails and samples of their surroundings reveal the critters have preferences for the objects to affix permanently to their shells. <span class="gist-credit">Science News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.sciencenews.org/article/carrier-snails-picky-decorators-shells" target="_blank" rel="noopener"><span class="who">Science News</span>Carrier snails are picky decorators</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Carrier%20snails%20are%20picky%20decorators&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Carrier%20snails%20are%20picky%20decorators%0ASection%3A%20Science%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="climate">
+      <h2><span>Climate and land</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Trump Administration Takes Landowners to Court Over Big Bend Wall</h3>
+          <p class="gist">EL PASO, Texas, The Trump administration is seeking access to seven properties along the Rio Grande in Texas&#39; Big Bend region for border wall surveying, according to recent legal filings. The Department of Justice filed the first condemnation suit Thursday against Concepcion Prieto, an 88-year-old veteran, as reported by the Big Bend Sentinel. <span class="gist-credit">Inside Climate News</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: independent">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          <p class="flag-line">Only independent outlets have this</p>
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Seven lawsuits recently filed in the Western District of Texas seek access to survey private property for border barriers on the Rio Grande. <span class="gist-credit">Inside Climate News</span></p>
+        </div>
+          
+          
+      <aside class="verdict verdict-under-covered">
+        <p class="verdict-kicker">Worth knowing about this coverage</p>
+        <p class="verdict-title">Only independent outlets have this</p>
+        <ul><li>no left, center or right outlet has reported it yet</li></ul>
+      </aside>
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://insideclimatenews.org/news/09122026/trump-administration-sues-landowners-over-border-wall-access/" target="_blank" rel="noopener"><span class="who">Inside Climate News</span>Trump Administration Takes Landowners to Court Over Big Bend Wall</a></li>
+              <li><a href="https://feeds.texastribune.org/link/16799/17566685/texas-big-bend-border-wall-lawsuits-landowners" target="_blank" rel="noopener"><span class="who">The Texas Tribune</span>Trump administration takes landowners to court over Big Bend wall</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Trump%20Administration%20Takes%20Landowners%20to%20Court%20Over%20Big%20Bend%20Wall&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Trump%20Administration%20Takes%20Landowners%20to%20Court%20Over%20Big%20Bend%20Wall%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Sea Otters Could Help Restore Oregon&#39;s Kelp Forests. But Crab Fishers Have Concerns</h3>
+          <p class="gist">NEWPORT, Ore., Sea otters are hard to avoid in this coastal city. You&#39;ll find them depicted in public sculptures, gracing gift shop windows and appearing on an array of postcards. Eight miles to the north, the unincorporated community of Otter Rock sits perched above a craggy shoreline continually battered by waves. <span class="gist-credit">Inside Climate News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>The marine mammals&#39; appetite for urchins could benefit the state&#39;s climate. <span class="gist-credit">Inside Climate News</span> They also prey on dungeness crab, posing a potential problem for local fishers. <span class="gist-credit">Inside Climate News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://insideclimatenews.org/news/09122026/oregon-sea-otter-reintroduction/" target="_blank" rel="noopener"><span class="who">Inside Climate News</span>Sea Otters Could Help Restore Oregon&#39;s Kelp Forests. But Crab Fishers Have Concerns.</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Sea%20Otters%20Could%20Help%20Restore%20Oregon&#39;s%20Kelp%20Forests.%20But%20Crab%20Fishers%20Have%20Conce&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Sea%20Otters%20Could%20Help%20Restore%20Oregon&#39;s%20Kelp%20Forests.%20But%20Crab%20Fishers%20Have%20Concerns%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Utilities Keep Shutting Down Power to Thwart Wildfires, but Public Data Is Scant</h3>
+          <p class="gist">This summer, southern Idaho residents weathered repeat power outages amid triple-digit temperatures, with some resorting to cooking dinner on camp stoves. <span class="gist-credit">Mother Jones</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: left">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>In rural New Mexico, people squirreled away containers of water in case electricity cuts kept them from using their wells. <span class="gist-credit">Mother Jones</span> Boulder, Colorado, refined plans for backup power at its water treatment facility; after an unexpected outage in 2024 took the city&#39;s only plant offline, it came within minutes of spilling raw sewage into a creek that provides drinking water to downstream communities. <span class="gist-credit">Mother Jones</span> Utilities operating in at least 18 states now have procedures in place to use preemptive &quot;public safety power shutoffs&quot; during hot, windy conditions that could cause a power line to prompt a wildfire, according to High Country News &#39; reporting. <span class="gist-credit">Mother Jones</span></p>
+          <p>Many have also enabled new safety settings on power lines, increasing their sensitivity to disturbances like tree branch strikes so that power automatically trips off to avoid lighting a prompt. <span class="gist-credit">Mother Jones</span> &quot;Our rates keep going up and our service keeps getting shittier.&quot; <span class="gist-credit">Mother Jones</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.motherjones.com/environment/2026/12/utility-power-shutoffs-wildfire-prevention-data-outages-compensation/" target="_blank" rel="noopener"><span class="who">Mother Jones</span>Utilities Keep Shutting Down Power to Thwart Wildfires, but Public Data Is Scant</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Utilities%20Keep%20Shutting%20Down%20Power%20to%20Thwart%20Wildfires%2C%20but%20Public%20Data%20Is%20Scant&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Utilities%20Keep%20Shutting%20Down%20Power%20to%20Thwart%20Wildfires%2C%20but%20Public%20Data%20Is%20Scant%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="technology">
+      <h2><span>Technology</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">AI found a weakness in internet security</h3>
+          <p class="gist">AI companies found a weakness in encryption. Few details are public, but suspicion is aimed at elliptic curve cryptography. <span class="gist-credit">Science News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.sciencenews.org/article/ai-internet-security-encryption-data" target="_blank" rel="noopener"><span class="who">Science News</span>AI found a weakness in internet security. Here&#39;s what that could mean</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20AI%20found%20a%20weakness%20in%20internet%20security&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20AI%20found%20a%20weakness%20in%20internet%20security%0ASection%3A%20Technology%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Cloudflare Says It&#39;s Operating Normally, Despite What a Wave of Crypto Boosters Want You to Think</h3>
+          <p class="gist">Crypto bros want you to think that Cloudflare has been hacked or is working for the NSA. The wave came after Matthew Prince vague posted his way through the AI encryption hype. <span class="gist-credit">404 Media</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>A lot of people on social media, especially on X and especially people in the world of cryptocurrency, want you to think that internet security giant Cloudflare has been hacked. <span class="gist-credit">404 Media</span> The wave comes after Cloudflare&#39;s CEO very annoyingly and very unhelpfully vague posted about potential AI risks to encryption while various rumors were swirling around about how the frontier AI labs may have broken encryption. <span class="gist-credit">404 Media</span></p>
+          <p>Cloudflare did not answer when asked if it believes the &#39;Cloudflare was hacked&#39; comments are to get back at Cloudflare CEO Matthew Prince for his vague posts, but a spokesperson said in an email &quot;We are operating normally. <span class="gist-credit">404 Media</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.404media.co/cloudflare-hacked-crypto-bitcoin/" target="_blank" rel="noopener"><span class="who">404 Media</span>Cloudflare Says It&#39;s &#39;Operating Normally&#39;, Despite What a Wave of Crypto Boosters Want You to Think</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Cloudflare%20Says%20It&#39;s%20Operating%20Normally%2C%20Despite%20What%20a%20Wave%20of%20Crypto%20Boosters%20&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Cloudflare%20Says%20It&#39;s%20Operating%20Normally%2C%20Despite%20What%20a%20Wave%20of%20Crypto%20Boosters%20Want%20You%20to%20Think%0ASection%3A%20Technology%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">This Is the Air Force AI Presentation That Caused a National Freakout</h3>
+          <p class="gist">The Air Force has finally released a 2023 presentation in which an official said a rogue AI drone killed its human operator in a &quot;simulated test.&quot; <span class="gist-credit">404 Media</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>📄 This article was primarily reported using public records requests. <span class="gist-credit">404 Media</span> We are making it available to all readers as a public service. <span class="gist-credit">404 Media</span> More than three years later, 404 Media has obtained the slide presentation from the official&#39;s speech, as well as some internal communications about Col. <span class="gist-credit">404 Media</span></p>
+          <p>Tucker &quot;Cinco&quot; Hamilton&#39;s snafu and the disruption it caused. <span class="gist-credit">404 Media</span> At the time, Hamilton was the Chief of AI Test and Operations at the Air Force. <span class="gist-credit">404 Media</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.404media.co/this-is-the-air-force-ai-presentation-that-caused-a-national-freakout/" target="_blank" rel="noopener"><span class="who">404 Media</span>This Is the Air Force AI Presentation That Caused a National Freakout</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20This%20Is%20the%20Air%20Force%20AI%20Presentation%20That%20Caused%20a%20National%20Freakout&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20This%20Is%20the%20Air%20Force%20AI%20Presentation%20That%20Caused%20a%20National%20Freakout%0ASection%3A%20Technology%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="money">
+      <h2><span>Work and money</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Fed Hikes Rates Despite Trump Pressure, Signals More To Come</h3>
+          <p class="gist">Board hikes rates by quarter-percentage point despite pressure from Trump and signals more hikes next year. <span class="gist-credit">The Guardian</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, right">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and right.</p>
+          
+        <div class="account">
+          <p>The Federal Reserve raised interest rates Wednesday despite. <span class="gist-credit">The Daily Wire</span> Trump has, for most of his second term, called for lowering interest rates. <span class="gist-credit">Just the News</span> Federal Reserve voted to raise interest rates for the second time this year and signaled more rate hikes next year as the central bank attempts to curb inflation that has accelerated in recent months. <span class="gist-credit">The Guardian</span></p>
+          <p>President Donald Trump&#39;s repeated demands for lower borrowing costs. <span class="gist-credit">The Daily Wire</span> He previously dubbed former Fed Chairman Jerome Powell as &quot;too late&quot; Powell to mock his hesitance to lower rates. <span class="gist-credit">Just the News</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/business/2026/dec/09/fed-interest-rates-inflation" target="_blank" rel="noopener"><span class="who">The Guardian</span>Fed votes to raise interest rates for second time this year in bid to curb inflation</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.dailywire.com/news/fed-hikes-rates-despite-trump-pressure-signals-more-to-come" target="_blank" rel="noopener"><span class="who">The Daily Wire</span>Fed Hikes Rates Despite Trump Pressure, Signals More To Come</a></li>
+              <li><a href="https://justthenews.com/nation/economy/fed-raises-interest-rates-bucking-pressure-trump?utm_source=justthenews.com&amp;amp;utm_medium=feed&amp;amp;utm_campaign=external-news-aggregators" target="_blank" rel="noopener"><span class="who">Just the News</span>Fed raises interest rates, bucking pressure from Trump</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Fed%20Hikes%20Rates%20Despite%20Trump%20Pressure%2C%20Signals%20More%20To%20Come&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Fed%20Hikes%20Rates%20Despite%20Trump%20Pressure%2C%20Signals%20More%20To%20Come%0ASection%3A%20Work%20and%20money%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Natalie Harp&#39;s Email Fails to Sway Fed</h3>
+          <p class="gist">Natalie Harp&#39;s plea to the Federal Reserve has fallen on deaf ears. The central bank voted unanimously 12-0 on Wednesday to raise interest rates by a quarter of a percentage point, despite Harp&#39;s brazen attempt to pressure the Fed to appease her boss&#39;s whims. &quot;Inflation remains elevated. Today&#39;s policy action will help support a timely return of inflation to the Committee&#39;s 2 percent goal,&quot; the Fed&#39;s statement read. <span class="gist-credit">The Daily Beast</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: left">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          <p class="flag-line">Only the left is running this</p>
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Trump is raging against the Federal Reserve for raising interest rates despite his pleas to lower them. <span class="gist-credit">The Daily Beast</span> Trump&#39;s executive assistant, 35-year-old Natalie Harp, had emailed the board of governors last weekend on his behalf, arguing that the U.S. &quot;should pay the lowest interest rate of any country in the world.&quot; <span class="gist-credit">The Daily Beast</span> Trump wrote to Federal Reserve officials urging them to cut interest rates days before the central bank was due to vote on borrowing costs, according to reports. <span class="gist-credit">The Guardian</span></p>
+          <p>A Truth Social post the president made on the eve of the body&#39;s decision matched Harp&#39;s email, CNBC reported. <span class="gist-credit">The Daily Beast</span> Federal Reserve Chairman Kevin Warsh on Wednesday announced that the interest rate would actually rise a quarter of a percentage point to between 4 percent and 4.25 percent, Trump objected. <span class="gist-credit">The Daily Beast</span></p>
+        </div>
+          
+          
+      <aside class="verdict verdict-one-sided">
+        <p class="verdict-kicker">Worth knowing about this coverage</p>
+        <p class="verdict-title">Only the left is running this</p>
+        <ul><li>reported by The Daily Beast, The Guardian, and no outlet from the other side</li></ul>
+      </aside>
+          
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.thedailybeast.com/trump-crashes-out-after-natalie-harps-last-ditch-plea-fails" target="_blank" rel="noopener"><span class="who">The Daily Beast</span>Trump Crashes Out After Natalie Harp&#39;s Last-Ditch Plea Fails</a></li>
+              <li><a href="https://www.theguardian.com/business/2026/dec/09/trump-aide-emailed-fed-officials-interest-rates-natalie-harp" target="_blank" rel="noopener"><span class="who">The Guardian</span>Trump aide Natalie Harp &#39;emailed Fed officials urging them to cut interest rates&#39;</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Natalie%20Harp&#39;s%20Email%20Fails%20to%20Sway%20Fed&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Natalie%20Harp&#39;s%20Email%20Fails%20to%20Sway%20Fed%0ASection%3A%20Work%20and%20money%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Warsh says Fed alert to risks of AI-linked attacks on financial system</h3>
+          <p class="gist">Federal Reserve Chair Kevin Warsh said Wednesday the central bank is &quot;alert&quot; to the risk of artificial intelligence attacks on the financial system. After the Federal Open Market Committee raised interest rates by a quarter point, Warsh said AI advances are &quot;having a significant effect&quot; on the U.S. <span class="gist-credit">The Hill</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: center">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/policy/technology/6270233-warsh-alerts-financial-system-risks/" target="_blank" rel="noopener"><span class="who">The Hill</span>Warsh says Fed &#39;alert&#39; to risks of AI-linked attacks on financial system</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Warsh%20says%20Fed%20alert%20to%20risks%20of%20AI-linked%20attacks%20on%20financial%20system&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Warsh%20says%20Fed%20alert%20to%20risks%20of%20AI-linked%20attacks%20on%20financial%20system%0ASection%3A%20Work%20and%20money%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="good">
+      <h2><span>Good news</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">14-Year-Old Who Raised Chickens to Feed his Family Turned Egg Business into Cash for Schools in Zimbabwe</h3>
+          <p class="gist">14-year-old Masimba Nathan Masenda has spent two years raising chickens and selling the eggs. The money goes to a nonprofit that buys school supplies for students in Zimbabwe, where his family has roots. The Fort Worth high school student started the project simply to provide eggs for his own household. <span class="gist-credit">Good News Network</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Good News Network</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.goodnewsnetwork.org/teen-turns-chicken-coop-into-support-for-students-in-zimbabwe/" target="_blank" rel="noopener"><span class="who">Good News Network</span>14-Year-Old Who Raised Chickens to Feed his Family Turned Egg Business into Cash for Schools in Zimbabwe</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%2014-Year-Old%20Who%20Raised%20Chickens%20to%20Feed%20his%20Family%20Turned%20Egg%20Business%20into%20Cash&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%2014-Year-Old%20Who%20Raised%20Chickens%20to%20Feed%20his%20Family%20Turned%20Egg%20Business%20into%20Cash%20for%20Schools%20in%20Zimbabwe%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Man Saves 2 Drowning Women in the Same Canal Where He Saved 2 Drowning Men in 2024</h3>
+          <p class="gist">A man has once again fell into a canal to save people from drowning, rescuing a mother and daughter from a submerged car in the very same waters where he had saved 2 other young men in 2024. <span class="gist-credit">Good News Network</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Good News Network</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.goodnewsnetwork.org/man-saves-2-drowning-women-in-the-same-canal-where-he-saved-2-drowning-men-in-2024/" target="_blank" rel="noopener"><span class="who">Good News Network</span>Man Saves 2 Drowning Women in the Same Canal Where He Saved 2 Drowning Men in 2024</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Man%20Saves%202%20Drowning%20Women%20in%20the%20Same%20Canal%20Where%20He%20Saved%202%20Drowning%20Men%20in%2020&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Man%20Saves%202%20Drowning%20Women%20in%20the%20Same%20Canal%20Where%20He%20Saved%202%20Drowning%20Men%20in%202024%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">What We&#39;re Reading: Can We End Factory Farming</h3>
+          <p class="gist">Welcome back to our weekly behind-the-scenes glimpse at what&#39;s getting our team talking. Tell us what you&#39;ve been reading at info@reasonstobecheerful.world and we just might feature it here. Free range If most Americans already find factory farming conditions unacceptable, what will it take to change the system? <span class="gist-credit">Reasons to be Cheerful</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Reasons to be Cheerful</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://reasonstobecheerful.world/what-were-reading-future-without-factory-farms/" target="_blank" rel="noopener"><span class="who">Reasons to be Cheerful</span>What We&#39;re Reading: Can We End Factory Farming?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20What%20We&#39;re%20Reading%3A%20Can%20We%20End%20Factory%20Farming&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20What%20We&#39;re%20Reading%3A%20Can%20We%20End%20Factory%20Farming%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Jennifer Barreto is the first mother to win Miss Universe</h3>
+          <p class="gist">BY THE OPTIMIST Daily EDITORIAL Team For most of its 75 years, the Miss Universe pageant had a strict idea of who could compete. <span class="gist-credit">The Optimist Daily</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by The Optimist Daily</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Contestants &quot;must not have ever been married, not had a marriage annulled nor given birth to, or parented a child,&quot; the rules once stated, and a winner had to stay unmarried for her entire reign. <span class="gist-credit">The Optimist Daily</span> The Miss Universe Organization dropped its ban on mothers and married women in 2023. <span class="gist-credit">The Optimist Daily</span> A win on home soil Barreto, 27, was crowned in San Juan, giving Puerto Rico a hometown victory. <span class="gist-credit">The Optimist Daily</span></p>
+          <p>Her husband, Jean Carlos Barreto, and their daughter, Penelope, celebrated with her after the show. <span class="gist-credit">The Optimist Daily</span> She is the sixth Puerto Rican to win the title, which moves the island into third place for the most Miss Universe crowns, behind only the United States and Venezuela. <span class="gist-credit">The Optimist Daily</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.optimistdaily.com/2026/12/jennifer-barreto-is-the-first-mother-to-win-miss-universe/" target="_blank" rel="noopener"><span class="who">The Optimist Daily</span>Jennifer Barreto is the first mother to win Miss Universe</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Jennifer%20Barreto%20is%20the%20first%20mother%20to%20win%20Miss%20Universe&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Jennifer%20Barreto%20is%20the%20first%20mother%20to%20win%20Miss%20Universe%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Know your conflict style this holiday season</h3>
+          <p class="gist">BY THE OPTIMIST Daily EDITORIAL Team Somewhere between the airport pickup and the second helping of stuffing, a certain feeling settles in. The house is warm and loud, everyone is together, and you can sense it coming: the comment about your job, the old argument about who does the dishes, the political aside that someone The post Avoider, competitor, compromiser? <span class="gist-credit">The Optimist Daily</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by The Optimist Daily</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>You also know exactly which buttons they&#39;re about to press. <span class="gist-credit">The Optimist Daily</span> Actress Sandra Bullock described herself as an avoider on a popular podcast, adding, &quot;But it also depends on who I&#39;m opposite from.&quot; <span class="gist-credit">The Optimist Daily</span></p>
+          <p>The five conflict styles In 1974, psychologists Dr. Kenneth W. <span class="gist-credit">The Optimist Daily</span> Kilmann published the Thomas-Kilmann Conflict Mode Instrument, which sorts responses to conflict into five modes. <span class="gist-credit">The Optimist Daily</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.optimistdaily.com/2026/12/avoider-competitor-compromiser-know-your-conflict-style-this-holiday-season/" target="_blank" rel="noopener"><span class="who">The Optimist Daily</span>Avoider, competitor, compromiser? Know your conflict style this holiday season</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Know%20your%20conflict%20style%20this%20holiday%20season&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Know%20your%20conflict%20style%20this%20holiday%20season%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+
+    <div class="ending">
+      <p><strong>That’s everything for today.</strong></p>
+      <p>The next edition arrives tomorrow morning.</p>
+      <p class="archive-link"><a href="./">Earlier editions</a></p>
+      
+    <details class="colophon">
+      <summary><span>How this works, and which outlets are included</span></summary>
+      <div class="body">
+        <p>These are inputs to compare, not sources to trust. Outlets are carried across the political spectrum, including state broadcasters, precisely so that a story can be read against itself. Every outlet is labelled by lean, owner and money. Agreement across outlets that disagree is the only thing treated as evidence.</p>
+        <p>Each morning Steady reads news outlets from the left, center and right, plus
+        government-funded and independent ones. Stories that several of them covered go first.</p>
+        <p>The quotes under each story are
+        things outlets on different sides both reported, in their own words.</p>
+        <p>Headlines are reworded to remove charged language. Tap "See every outlet's headline"
+        to read the originals.</p>
+        <p>Every outlet has a political lean, and many have owners or funders with interests of
+        their own. They are listed below.</p>
+        <table>
+        <tr>
+          <td>Mother Jones</td>
+          <td><span class="lean">left</span>nonprofit, reader funded, openly progressive</td>
+        </tr>
+        <tr>
+          <td>The Daily Beast</td>
+          <td><span class="lean">left</span>IAC, commercial</td>
+        </tr>
+        <tr>
+          <td>Salon</td>
+          <td><span class="lean">left</span>commercial, openly progressive</td>
+        </tr>
+        <tr>
+          <td>The Guardian</td>
+          <td><span class="lean">center-left</span>Scott Trust, no shareholders, declared left politics</td>
+        </tr>
+        <tr>
+          <td>NPR</td>
+          <td><span class="lean">center-left</span>nonprofit network, federal funding under dispute</td>
+        </tr>
+        <tr>
+          <td>The Washington Post</td>
+          <td><span class="lean">center-left</span>Jeff Bezos, sole owner</td>
+        </tr>
+        <tr>
+          <td>The New York Times</td>
+          <td><span class="lean">center-left</span>public company, Sulzberger family control</td>
+        </tr>
+        <tr>
+          <td>CNN</td>
+          <td><span class="lean">center-left</span>Warner Bros Discovery, commercial</td>
+        </tr>
+        <tr>
+          <td>Politico</td>
+          <td><span class="lean">center-left</span>Axel Springer, commercial</td>
+        </tr>
+        <tr>
+          <td>BBC</td>
+          <td><span class="lean">center</span>UK licence fee, level set by government</td>
+        </tr>
+        <tr>
+          <td>The Hill</td>
+          <td><span class="lean">center</span>Nexstar, commercial</td>
+        </tr>
+        <tr>
+          <td>Axios</td>
+          <td><span class="lean">center</span>Cox Enterprises, commercial</td>
+        </tr>
+        <tr>
+          <td>Christian Science Monitor</td>
+          <td><span class="lean">center</span>church owned nonprofit, editorially independent</td>
+        </tr>
+        <tr>
+          <td>The Wall Street Journal</td>
+          <td><span class="lean">center-right</span>News Corp, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>Reason</td>
+          <td><span class="lean">center-right</span>nonprofit, libertarian by charter</td>
+        </tr>
+        <tr>
+          <td>National Review</td>
+          <td><span class="lean">center-right</span>nonprofit, conservative by charter</td>
+        </tr>
+        <tr>
+          <td>The Dispatch</td>
+          <td><span class="lean">center-right</span>subscriber funded, conservative</td>
+        </tr>
+        <tr>
+          <td>The Washington Times</td>
+          <td><span class="lean">center-right</span>Unification movement affiliated, conservative<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Fox News</td>
+          <td><span class="lean">right</span>Fox Corporation, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>New York Post</td>
+          <td><span class="lean">right</span>News Corp, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>Washington Examiner</td>
+          <td><span class="lean">right</span>Clarity Media, Philip Anschutz</td>
+        </tr>
+        <tr>
+          <td>The Daily Wire</td>
+          <td><span class="lean">right</span>commercial, openly conservative</td>
+        </tr>
+        <tr>
+          <td>Breitbart</td>
+          <td><span class="lean">right</span>commercial, openly right wing</td>
+        </tr>
+        <tr>
+          <td>Just the News</td>
+          <td><span class="lean">right</span>commercial, conservative</td>
+        </tr>
+        <tr>
+          <td>Al Jazeera</td>
+          <td><span class="lean">state</span>funded by the government of Qatar</td>
+        </tr>
+        <tr>
+          <td>RT</td>
+          <td><span class="lean">state</span>funded by the Russian state</td>
+        </tr>
+        <tr>
+          <td>Deutsche Welle</td>
+          <td><span class="lean">state</span>funded by the German federal government</td>
+        </tr>
+        <tr>
+          <td>France 24</td>
+          <td><span class="lean">state</span>funded by the French state</td>
+        </tr>
+        <tr>
+          <td>ProPublica</td>
+          <td><span class="lean">independent</span>nonprofit, donor funded</td>
+        </tr>
+        <tr>
+          <td>Reveal</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>ICIJ</td>
+          <td><span class="lean">independent</span>nonprofit consortium</td>
+        </tr>
+        <tr>
+          <td>The Marshall Project</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>KFF Health News</td>
+          <td><span class="lean">independent</span>endowed nonprofit</td>
+        </tr>
+        <tr>
+          <td>404 Media</td>
+          <td><span class="lean">independent</span>journalist owned, subscriber funded</td>
+        </tr>
+        <tr>
+          <td>The Markup</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Rest of World</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Science News</td>
+          <td><span class="lean">independent</span>nonprofit membership society</td>
+        </tr>
+        <tr>
+          <td>Quanta</td>
+          <td><span class="lean">independent</span>Simons Foundation</td>
+        </tr>
+        <tr>
+          <td>Undark</td>
+          <td><span class="lean">independent</span>Knight Foundation, MIT program</td>
+        </tr>
+        <tr>
+          <td>Inside Climate News</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>High Country News</td>
+          <td><span class="lean">independent</span>nonprofit, reader supported</td>
+        </tr>
+        <tr>
+          <td>Votebeat</td>
+          <td><span class="lean">independent</span>nonprofit, nonpartisan by charter</td>
+        </tr>
+        <tr>
+          <td>The 19th</td>
+          <td><span class="lean">independent</span>nonprofit, gender lens</td>
+        </tr>
+        <tr>
+          <td>The Texas Tribune</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>CalMatters</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Clear Creek Courant</td>
+          <td><span class="lean">local</span>Colorado Trust for Local News, nonprofit<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Canyon Courier</td>
+          <td><span class="lean">local</span>Colorado Trust for Local News, nonprofit<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>The Colorado Sun</td>
+          <td><span class="lean">local</span>journalist founded, now nonprofit</td>
+        </tr>
+        <tr>
+          <td>CPR News</td>
+          <td><span class="lean">local</span>Colorado Public Radio, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Colorado Newsline</td>
+          <td><span class="lean">local</span>States Newsroom, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Denverite</td>
+          <td><span class="lean">local</span>Colorado Public Radio, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Boulder Reporting Lab</td>
+          <td><span class="lean">local</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Positive News</td>
+          <td><span class="lean">good</span>reader owned cooperative, UK<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Reasons to be Cheerful</td>
+          <td><span class="lean">good</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Good News Network</td>
+          <td><span class="lean">good</span>independent, commercial</td>
+        </tr>
+        <tr>
+          <td>The Optimist Daily</td>
+          <td><span class="lean">good</span>independent, reader funded</td>
+        </tr>
+        <tr>
+          <td>Good Good Good</td>
+          <td><span class="lean">good</span>independent, commercial</td>
+        </tr>
+        <tr>
+          <td>Fix the News</td>
+          <td><span class="lean">good</span>independent, reader funded</td>
+        </tr></table>
+        <p class="left-out">Outlets we couldn’t include:</p>
+        <table>
+        <tr><td>Associated Press</td><td>blocks automated access, no public feed</td></tr>
+        <tr><td>Reuters</td><td>retired its public feeds</td></tr>
+        <tr><td>Xinhua and Press TV</td><td>feeds dead, so Chinese and Iranian state lines are not represented</td></tr>
+        <tr><td>MSNBC, HuffPost, The Nation, Newsweek</td><td>feeds return nothing or refuse automated requests</td></tr>
+        <tr><td>Weekly Register-Call and The Mountain-Ear</td><td>neither publishes a public news feed, and the Mountain-Ear blocks automated reading</td></tr></table>
+      </div>
+    </details>
+    </div>
+  </main>
+  <a class="feedback-button" href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AAbout%3A%20the%20page%20in%20general%0AEdition%3A%202026-12-09" target="_blank" rel="noopener">Feedback</a>
+</body>
+</html>

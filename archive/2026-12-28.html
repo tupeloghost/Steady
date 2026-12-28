@@ -1,0 +1,2532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady</title>
+<meta name="description" content="Top stories read across the spectrum, condensed to what every side agrees on.">
+<meta name="robots" content="noindex, nofollow">
+<style>/* ============================================================== Steady, styles */
+
+:root {
+  --paper:      #f8f5ee;
+  --paper-2:    #fdfcf7;
+  --paper-sunk: #f1ede3;
+  --ink:        #1f1e1c;
+  --ink-mid:    #494641;
+  --ink-soft:   #6b675f;
+  --ink-faint:  #99948a;
+  --rule:       #ddd7c9;
+  --rule-soft:  #ebe6d9;
+  --accent:     #3a5750;
+  --accent-soft:#8aa39b;
+  --focus:      #7b968d;
+
+  --flag-bg:    #f4edda;
+  --flag-edge:  #a98d45;
+  --flag-ink:   #6a5518;
+
+  --serif: "Hoefler Text", "Iowan Old Style", Charter, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+
+  --measure: 37rem;
+  --gap-xs: 0.375rem;
+  --gap-s:  0.75rem;
+  --gap-m:  1.25rem;
+  --gap-l:  2rem;
+  --gap-xl: 3.5rem;
+}
+
+/* Dark applies when the system asks for it and the reader has not overridden it,
+   or when the reader has chosen it outright. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+--paper:      #14140f;
+    --paper-2:    #1a1a16;
+    --paper-sunk: #1e1e19;
+    --ink:        #eae4d6;
+    --ink-mid:    #b6b0a2;
+    --ink-soft:   #969084;
+    --ink-faint:  #6e6a60;
+    --rule:       #2f2e27;
+    --rule-soft:  #26251f;
+    --accent:     #a6c0b6;
+    --accent-soft:#5c7069;
+    --focus:      #708881;
+
+    --flag-bg:    #221f14;
+    --flag-edge:  #8b7333;
+    --flag-ink:   #dcc491;
+  }
+}
+
+:root[data-theme="dark"] {
+--paper:      #14140f;
+    --paper-2:    #1a1a16;
+    --paper-sunk: #1e1e19;
+    --ink:        #eae4d6;
+    --ink-mid:    #b6b0a2;
+    --ink-soft:   #969084;
+    --ink-faint:  #6e6a60;
+    --rule:       #2f2e27;
+    --rule-soft:  #26251f;
+    --accent:     #a6c0b6;
+    --accent-soft:#5c7069;
+    --focus:      #708881;
+
+    --flag-bg:    #221f14;
+    --flag-edge:  #8b7333;
+    --flag-ink:   #dcc491;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 7rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--serif);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  font-feature-settings: "liga" 1, "kern" 1;
+  hanging-punctuation: first last;
+  text-rendering: optimizeLegibility;
+}
+
+main { max-width: var(--measure); margin: 0 auto; }
+a { color: inherit; }
+::selection { background: var(--paper-sunk); }
+
+/* Small caps set in the text face, which reads as typography rather than as a label. */
+.caps {
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: normal;
+  letter-spacing: 0.1em;
+}
+
+/* ---------------------------------------------------------------------- head */
+
+.masthead {
+  padding: 5.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: var(--ink);
+}
+
+.mission {
+  max-width: 27rem;
+  margin: 1rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+
+.dateline {
+  margin: 1.5rem 0 0;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.16em;
+  font-size: 1rem;
+  color: var(--ink-mid);
+}
+
+.standing {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------- index */
+
+.index {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 3px double var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.index a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.index a:hover { color: var(--ink); border-bottom-color: var(--accent-soft); }
+.index a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.appearance {
+  margin: var(--gap-m) 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.appearance button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 0 1px;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid transparent;
+}
+.appearance button:hover { color: var(--ink-soft); }
+.appearance button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.appearance button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent-soft); }
+
+.legend {
+  margin: var(--gap-s) 0 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------------ sections */
+
+.section { margin: var(--gap-xl) 0 0; scroll-margin-top: 1.5rem; }
+
+.section h2 {
+  margin: 0 0 var(--gap-m);
+  font-weight: 400;
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.125rem;
+  text-align: center;
+}
+.section h2::before,
+.section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-lead h2 { color: var(--ink); letter-spacing: 0.26em; }
+.section-lead h2::before,
+.section-lead h2::after { background: var(--accent-soft); }
+
+/* ------------------------------------------------------------------- stories */
+
+.story {
+  padding: var(--gap-l) 0 var(--gap-xl);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.section .story:last-child { border-bottom: 0; }
+
+.story h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+a.headline {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 220ms ease;
+}
+a.headline:hover { background-size: 100% 1px; }
+a.headline:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.summary {
+  margin: var(--gap-s) 0 0;
+  color: var(--ink-mid);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.story-lead { padding-top: var(--gap-m); }
+.story-lead h3 {
+  font-size: clamp(1.75rem, 5.2vw, 2.125rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+.story-lead .summary { font-size: 1.0625rem; }
+
+/* ------------------------------------------------------- tap a story to open */
+
+details.story-more > summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  /* undo the small caps link style other summaries use */
+  font: inherit;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+details.story-more > summary::-webkit-details-marker { display: none; }
+details.story-more > summary:hover { color: inherit; }
+details.story-more > summary:hover .headline { color: var(--accent); }
+details.story-more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+
+.story .headline { transition: color 160ms ease; }
+
+.gist {
+  margin: var(--gap-s) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ink-mid);
+}
+.story-lead .gist { font-size: 1.125rem; }
+.gist-credit {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.flag-line {
+  margin: var(--gap-s) 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--flag-edge);
+  font-size: 0.9375rem;
+  color: var(--flag-ink);
+}
+
+.more-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: var(--gap-m);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+.more-cue::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  transition: transform 180ms ease;
+}
+details.story-more[open] .more-cue::after { transform: translateY(0.12rem) rotate(-135deg); }
+.cue-close { display: none; }
+details.story-more[open] .cue-open { display: none; }
+details.story-more[open] .cue-close { display: inline; }
+
+.more-body { margin-top: var(--gap-m); }
+.more-body > :first-child { margin-top: 0; }
+.more-body .brief-diff { margin-bottom: var(--gap-m); }
+.block-outlets { margin-top: var(--gap-m); }
+.block-outlets .original-body { margin-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  details.story-more[open] .more-body { animation: open-up 220ms ease-out; }
+  @keyframes open-up { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------------------------------------------------------------- how sure */
+
+.sure {
+  margin: 0 0 var(--gap-m);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+.sure-label {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.sure-unconfirmed .sure-label, .sure-thin .sure-label { color: var(--flag-edge); }
+
+/* ------------------------------------------------------------- the account */
+
+.account p {
+  margin: 0 0 var(--gap-m);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.account p:last-child { margin-bottom: 0; }
+.account + * { margin-top: var(--gap-l); }
+
+details.sources { margin-top: var(--gap-l); }
+details.sources > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+details.sources > summary::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+details.sources[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+details.sources .original-body { margin-top: var(--gap-s); }
+
+/* -------------------------------------------------------------- the brief */
+
+.brief { margin: var(--gap-s) 0 0; }
+.brief-text { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ink); }
+.story-lead .brief-text { font-size: 1.125rem; }
+.brief-diff { margin: var(--gap-s) 0 0; font-size: 1rem; line-height: 1.7; color: var(--ink-mid); font-style: italic; }
+.brief-credit {
+  margin: var(--gap-xs) 0 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------- the spectrum spread */
+
+.spread {
+  margin: var(--gap-m) 0 0;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+}
+
+.spread-label { display: block; color: var(--ink-faint); margin-bottom: 0.25rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+
+/* A side that did not cover the story is present but faded, so the gap shows. */
+.chip { color: var(--ink-faint); opacity: 0.45; padding-bottom: 1px; }
+.chip.on { color: var(--ink); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent-soft); }
+
+/* ------------------------------------------------------------------ the frame */
+
+.frame { margin: var(--gap-m) 0 0; }
+.block + .block { margin-top: var(--gap-m); }
+
+.more-body h4 {
+  margin: 0 0 var(--gap-s);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+.frame ul { margin: 0; padding: 0; list-style: none; }
+
+/* agreement: the load bearing part, given the most presence */
+.block-agreed {
+  position: relative;
+  padding: var(--gap-m) 0 var(--gap-m) var(--gap-m);
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, var(--paper-2), transparent 72%);
+}
+.block-agreed::after {
+  content: "\201D";
+  position: absolute;
+  top: 0.125rem;
+  right: 0.25rem;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rule);
+  pointer-events: none;
+}
+
+.shared li { margin: 0 0 var(--gap-s); }
+.shared li:last-child { margin-bottom: 0; }
+
+q { quotes: none; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.65; }
+cite {
+  display: block;
+  margin-top: 0.1875rem;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+  color: var(--ink-faint);
+}
+
+/* divergence: set apart so it never reads as part of the agreed account */
+.block-only { padding-left: var(--gap-m); border-left: 2px solid var(--rule); }
+
+.side + .side { margin-top: var(--gap-s); padding-top: var(--gap-s); border-top: 1px solid var(--rule-soft); }
+
+.side-name {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.side-body { margin: 0.25rem 0 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.65; }
+.side-quote { margin: 0.5rem 0 0; }
+
+/* the vocabulary split */
+.framing { margin: 0; }
+.framing dt {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+.framing dd {
+  margin: 0.1875rem 0 var(--gap-s);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.framing dd:last-child { margin-bottom: 0; }
+.framing .who {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.framing b { font-weight: 400; color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent-soft); }
+.framing .sep::before { content: "  ·  "; color: var(--ink-faint); }
+
+/* ----------------------------------------------------------------- the verdict */
+
+.verdict {
+  margin: var(--gap-m) 0 0;
+  padding: var(--gap-s) var(--gap-m) var(--gap-m);
+  background: var(--flag-bg);
+  border-left: 2px solid var(--flag-edge);
+}
+
+.verdict-kicker {
+  margin: 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+  font-size: 0.875rem;
+  color: var(--flag-edge);
+}
+
+.verdict-title {
+  margin: 0.125rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.32;
+  color: var(--flag-ink);
+}
+
+.verdict-reasoning { margin: 0.375rem 0 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.6; }
+.verdict-by { margin: 0.375rem 0 0; font-style: italic; font-size: 0.875rem; color: var(--ink-faint); }
+.verdict-measured {
+  margin: var(--gap-s) 0 0;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  color: var(--flag-edge);
+}
+.verdict ul { margin: var(--gap-xs) 0 0; padding-left: 1rem; }
+.verdict li { margin: 0.1875rem 0; color: var(--ink-mid); font-size: 0.9375rem; line-height: 1.6; }
+
+/* ---------------------------------------------------------- side by side list */
+
+details.original { margin: var(--gap-m) 0 0; }
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule);
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary:hover { color: var(--ink-soft); border-bottom-color: var(--accent-soft); }
+details > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+details[open] > summary { color: var(--ink-soft); }
+
+.original-body {
+  margin: var(--gap-s) 0 0;
+  padding: var(--gap-m);
+  background: var(--paper-sunk);
+}
+
+.camp-group + .camp-group { margin-top: var(--gap-m); }
+
+.also-head {
+  margin: 0 0 var(--gap-xs);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+}
+
+.original-body ul { margin: 0; padding: 0; list-style: none; }
+.original-body li { margin: 0.4375rem 0; font-size: 0.9375rem; line-height: 1.55; }
+.original-body a { color: var(--ink-mid); text-decoration: none; }
+.original-body a:hover { color: var(--ink); }
+.original-body a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.original-body .who {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------- foot */
+
+.empty { padding: var(--gap-l) 0; color: var(--ink-mid); }
+.empty p { margin: 0; }
+
+.ending {
+  margin: var(--gap-xl) 0 0;
+  padding-top: var(--gap-l);
+  border-top: 3px double var(--rule);
+  color: var(--ink-faint);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  text-align: center;
+}
+.ending p { margin: 0 0 var(--gap-s); }
+.ending strong { font-weight: 400; font-style: italic; color: var(--ink-mid); }
+
+details.colophon { margin-top: var(--gap-l); text-align: left; }
+details.colophon > summary { display: block; text-align: center; border-bottom: 0; }
+details.colophon > summary span { border-bottom: 1px solid var(--rule); }
+details.colophon .body { margin-top: var(--gap-m); line-height: 1.75; }
+details.colophon table { width: 100%; border-collapse: collapse; margin-top: var(--gap-s); }
+details.colophon td {
+  padding: 0.5rem 0.875rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+details.colophon td:first-child { color: var(--ink-mid); white-space: nowrap; }
+.left-out { margin-top: var(--gap-l); }
+
+.lean {
+  display: block;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+.review { display: block; margin-top: 0.25rem; color: var(--ink-faint); font-size: 0.8125rem; font-style: italic; }
+
+/* ----------------------------------------------------------------- feedback */
+
+.feedback-link { margin: var(--gap-m) 0 0; }
+.feedback-link a, .feedback-link button {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-faint);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.feedback-link a:hover, .feedback-link button:hover { color: var(--ink-soft); border-bottom-color: var(--accent-soft); }
+.feedback-link a:focus-visible, .feedback-link button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+button.feedback-button, .feedback-link button { font-family: var(--serif); cursor: pointer; }
+.feedback-link button { background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 1px; }
+
+.feedback-box {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.feedback-box::backdrop { background: rgba(0, 0, 0, 0.45); }
+.feedback-box h2 { margin: 0; font-size: 1.25rem; font-weight: 400; }
+.feedback-about { margin: 0.375rem 0 1rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.feedback-box label { display: block; margin-bottom: 0.375rem; font-size: 1rem; color: var(--ink-mid); }
+.feedback-box textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--serif);
+  resize: vertical;
+}
+.feedback-box textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#feedback-website { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.feedback-status { min-height: 1.5rem; margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--ink-soft); }
+.feedback-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
+.feedback-actions button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: 400 1rem/1 var(--serif);
+  cursor: pointer;
+}
+.feedback-actions button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.feedback-actions button:disabled { opacity: 0.5; cursor: default; }
+.feedback-actions button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Always within reach while reading, and quiet enough not to pull the eye. */
+.feedback-button {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-size: 0.9375rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+.feedback-button:hover { color: var(--ink); border-color: var(--accent-soft); }
+.feedback-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ archive */
+
+.archive-link { margin-top: var(--gap-m); }
+.archive-link a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.13em;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.archive-link a:hover { color: var(--ink); border-bottom-color: var(--accent-soft); }
+.archive-link a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.archive-list {
+  margin: var(--gap-l) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px double var(--rule);
+}
+.archive-list li { border-bottom: 1px solid var(--rule-soft); }
+.archive-list a {
+  display: block;
+  padding: 0.875rem 0;
+  text-decoration: none;
+  color: var(--ink-mid);
+  text-align: center;
+}
+.archive-list a:hover { color: var(--ink); }
+.archive-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* -------------------------------------------------------------------- narrow */
+
+@media (max-width: 34rem) {
+  /* Phones: larger type and a little more air, since this is read in a hand. */
+  body { padding: 0 1.125rem 4rem; font-size: 1.125rem; }
+  .masthead { padding-top: 3rem; }
+  .wordmark { font-size: 1.625rem; letter-spacing: 0.3em; text-indent: 0.3em; }
+  .mission { font-size: 1.0625rem; }
+  .story-lead h3 { font-size: 1.625rem; }
+  .story h3 { font-size: 1.375rem; line-height: 1.3; }
+  .gist, .story-lead .gist { font-size: 1.125rem; line-height: 1.7; }
+  .account p { font-size: 1.125rem; line-height: 1.75; }
+  .spread { letter-spacing: 0.05em; }
+  .chips { gap: 0.25rem 0.625rem; }
+  .gist-credit, .spread, .more-cue, details > summary, .index a, .dateline { font-size: 1rem; }
+  q, .verdict li, .framing dd, .original-body li { font-size: 1.0625rem; }
+  .verdict-title { font-size: 1.1875rem; }
+  .block-agreed, .block-only { padding-left: 0.875rem; }
+  .block-agreed::after { display: none; }
+  .original-body { padding: 0.875rem; }
+  .section h2 { letter-spacing: 0.16em; font-size: 1.0625rem; }
+  .more-cue { padding: 0.5rem 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: settle 520ms ease-out both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
+
+@media print {
+  .feedback-button, .feedback-link { display: none; }
+  body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; }
+  details { display: none; }
+  .index { border-color: #000; }
+  .verdict { border-left: 2px solid #000; background: #f3f3f3; }
+  .block-agreed { background: none; border-left: 2px solid #000; }
+  .block-agreed::after { display: none; }
+  .section, .story { break-inside: avoid-page; }
+}
+</style>
+<script>
+/* Applied before the page paints, so switching never flashes the other theme.
+   Without JavaScript the control stays hidden and the system setting decides. */
+(function () {
+  // A refresh starts at the top instead of where the reader last was. A link to a
+  // section (the menu) still goes to that section.
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (!location.hash) window.scrollTo(0, 0);
+
+  var KEY = 'steady-theme';
+  var saved;
+  try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+  if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+
+  function paint(choice) {
+    var box = document.getElementById('appearance');
+    if (!box) return;
+    box.hidden = false;
+    var buttons = box.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.themeChoice === choice));
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var current = document.documentElement.dataset.theme || 'auto';
+    paint(current);
+    var box = document.getElementById('appearance');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var choice = e.target && e.target.dataset && e.target.dataset.themeChoice;
+      if (!choice) return;
+      if (choice === 'auto') {
+        delete document.documentElement.dataset.theme;
+        try { localStorage.removeItem(KEY); } catch (err) {}
+      } else {
+        document.documentElement.dataset.theme = choice;
+        try { localStorage.setItem(KEY, choice); } catch (err) {}
+      }
+      paint(choice);
+    });
+  });
+})();
+</script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 class="wordmark">Steady</h1>
+      <p class="mission">Each morning, Steady reads the news from the left, the right and everything in between, and tells you what happened in plain, calm words.</p>
+      <p class="dateline">Monday, December 28, 2026</p>
+      <p class="standing">Updated once each morning</p>
+      <div class="appearance" id="appearance" hidden>
+        <button type="button" data-theme-choice="auto">auto</button>
+        <button type="button" data-theme-choice="light">light</button>
+        <button type="button" data-theme-choice="dark">dark</button>
+      </div>
+    </header>
+
+    
+    
+    <nav class="index" aria-label="sections in this edition">
+      <a href="#lead">Top stories</a>
+      <a href="#world">The world</a><a href="#nation">The nation</a><a href="#justice">Courts and justice</a><a href="#health">Health</a><a href="#science">Science</a><a href="#climate">Climate and land</a><a href="#technology">Technology</a><a href="#money">Work and money</a><a href="#local">Local</a><a href="#good">Good news</a>
+    </nav>
+
+    
+    <section class="section section-lead" id="lead">
+      <h2><span>Top stories</span></h2>
+      
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Miami&#39;s Cuban diaspora rallies in support of Trump after US strikes on Cuba</h3>
+          <p class="gist">Trump and celebrate US strikes on the island.. <span class="gist-credit">The Guardian</span></p>
+          
+      <p class="spread" aria-label="Covered by 5 outlets: left, center, right, government-funded">
+        <span class="spread-label">Covered by 5 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 5 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>Crowds gathered overnight in Miami&#39;s Little Havana neighbourhood. <span class="gist-credit">BBC</span> Cuban-Americans living in Florida took to the streets early Monday morning, hoping for a free Cuba and praising the Trump administration for its action against the Cuban communist regime. <span class="gist-credit">The Daily Wire</span> Cuban-Americans gathered in Miami, Florida on Monday, chanting slogans in support of US. <span class="gist-credit">France 24</span></p>
+          <p>Trump launched a precision military strike in Cuba early Monday morning to eliminate the country&#39;s &quot;significant&quot; offensive drone and missile program, The Daily Wire reported. <span class="gist-credit">The Daily Wire</span> &quot;Our strike on Cuba was completely successful, and all offensive weapons, of which there were many, have been eliminated and destroyed,&quot; Trump said on Truth Social. <span class="gist-credit">The Daily Wire</span> Residents wave Cuban flags during a celebration outside Cafe Versailles in the Little Havana neighborhood of Miami, Florida, US, on Monday, Dec. <span class="gist-credit">The Daily Wire</span></p>
+        </div>
+          
+          
+          
+        <div class="block block-framing">
+          <h4>Same thing, different words</h4>
+          <dl class="framing">
+            <dt>military strikes</dt>
+            <dd><span class="who">the left</span> <b>strike</b> <b>attack</b><span class="sep"></span><span class="who">the center</span> <b>strike</b><span class="sep"></span><span class="who">the right</span> <b>strike</b><span class="sep"></span><span class="who">government-funded outlets</span> <b>strike</b></dd>
+          </dl>
+        </div>
+          
+        <details class="sources">
+          <summary>Sources (5)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction" target="_blank" rel="noopener"><span class="who">The Guardian</span>Cuban Americans in Miami hail Trump and celebrate US strikes on the island</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/videos/cjg44596rw00o?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>&#39;Freedom&#39;: People in Miami&#39;s Little Havana celebrate US strike on Cuba</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.dailywire.com/news/free-cuba-cuban-americans-take-to-streets-to-celebrate-trumps-cuba-strike" target="_blank" rel="noopener"><span class="who">The Daily Wire</span>&#39;Free Cuba!&#39; Cuban-Americans Take To Streets To Celebrate Trump&#39;s Cuba Strike</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Cubans in Miami celebrate US strikes on Cuba</a></li>
+              <li><a href="https://www.france24.com/en/video/20261228-miami-s-cuban-diaspora-rallies-in-support-of-trump-after-us-strikes-on-cuba" target="_blank" rel="noopener"><span class="who">France 24</span>Miami&#39;s Cuban diaspora rallies in support of Trump after US strikes on Cuba</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Miami&#39;s%20Cuban%20diaspora%20rallies%20in%20support%20of%20Trump%20after%20US%20strikes%20on%20Cuba&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Miami&#39;s%20Cuban%20diaspora%20rallies%20in%20support%20of%20Trump%20after%20US%20strikes%20on%20Cuba%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Singapore Files Charges Against Megaspeed, the Company at the Heart of Jensen Huang&#39;s China Spy Scandal</h3>
+          <p class="gist">Singapore brings criminal charges against Megaspeed, a Singapore-based data center company at the center of the Nvidia scandal. <span class="gist-credit">NPR</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: left, center, right, government-funded">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 4 outlets across the left, center and right.</p>
+          
+        <div class="account">
+          <p>The firm is under scrutiny over alleged chip smuggling and an ex-executive&#39;s affair with Jensen Huang. <span class="gist-credit">BBC</span> Singapore prosecutors charged Megaspeed on Monday over an alleged scheme to move 576 Nvidia-powered servers worth $161.84 million to other companies. <span class="gist-credit">Breitbart</span> The US introduced restrictions on exports of advanced AI chips to China in 2022, citing national security concerns. <span class="gist-credit">RT</span></p>
+          <p>Megaspeed, which operates data centers across Southeast Asia and provides computing power to businesses using Nvidia processors, was previously headed by Chinese businesswoman Alice Huang. <span class="gist-credit">RT</span> Revelations of Alice Huang&#39;s extramarital affair with Nvidia CEO Jensen Huang triggered a corporate scandal last month, prompting the tech executive to briefly step down. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips" target="_blank" rel="noopener"><span class="who">NPR</span>Singapore charges Megaspeed for alleged transfers of Nvidia AI chips</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Singapore becomes first country to charge Megaspeed in Nvidia chip scandal</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/tech/2026/12/28/singapore-files-charges-against-megaspeed-the-company-at-the-heart-of-jensen-huangs-china-spy-scandal/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Singapore Files Charges Against Megaspeed, the Company at the Heart of Jensen Huang&#39;s China Spy Scandal</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/news/650639-singapore-charges-firm-nvidia-scandal/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Singapore charges firm at center of Nvidia chip scandal</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Singapore%20Files%20Charges%20Against%20Megaspeed%2C%20the%20Company%20at%20the%20Heart%20of%20Jensen%20Hu&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Singapore%20Files%20Charges%20Against%20Megaspeed%2C%20the%20Company%20at%20the%20Heart%20of%20Jensen%20Huang&#39;s%20China%20Spy%20Scandal%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story story-lead">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">In 2026, AI agents got better at doing tasks</h3>
+          <p class="gist">AI agents got better at tackling tasks in 2026, with results ranging from the brilliant to the downright bizarre. <span class="gist-credit">Science News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.sciencenews.org/article/ai-agents-2026-tasks-future-prediction" target="_blank" rel="noopener"><span class="who">Science News</span>In 2026, AI agents got better at doing tasks? What comes next?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20In%202026%2C%20AI%20agents%20got%20better%20at%20doing%20tasks&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20In%202026%2C%20AI%20agents%20got%20better%20at%20doing%20tasks%0ASection%3A%20Top%20stories%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    
+    <section class="section" id="world">
+      <h2><span>The world</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Serbia&#39;s student movement declares victory in presidential election</h3>
+          <p class="gist">Official results are yet to be released in Serbia&#39;s presidential election, but the Student List has declared a victory for its candidate, Radomir Saicic. <span class="gist-credit">France 24</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: center, government-funded">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA. <span class="gist-credit">BBC</span> Chemistry professor Radomir Saicic was the favorite to claim the post in a three-way race between him, ex-PM Ivica Dacic and businessman Bogoljub Karic. <span class="gist-credit">Deutsche Welle</span> With 50.39% of polling stations reporting, Saicic had received 82.75% of the vote, according to preliminary results released by Serbia&#39;s Republic Electoral Commission (RIK). <span class="gist-credit">RT</span></p>
+          <p>The announcement comes just two months after the movement brought an end to Aleksandar Vucic&#39;s 14-year political dominance. <span class="gist-credit">France 24</span> The 65-year-old former chemistry professor celebrated what he described as the first election in a long time to be held in a &quot;normal, fair atmosphere&quot;. <span class="gist-credit">France 24</span> Eliza Herbert takes a closer look at the man who could soon lead Serbia. <span class="gist-credit">France 24</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Serbia&#39;s student-led movement declares victory in presidential election</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/news/650635-serbia-saicic-victory-landslide/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Student-backed Radomir Saicic set to become Serbia&#39;s president</a></li>
+              <li><a href="https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener"><span class="who">Deutsche Welle</span>Serbia&#39;s student movement declares victory in presidential election</a></li>
+              <li><a href="https://www.france24.com/en/video/20261228-serbia-election-who-is-radomir-saicic-the-declared-winner" target="_blank" rel="noopener"><span class="who">France 24</span>Serbia election: Who is Radomir Saicic, the declared winner?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Serbia&#39;s%20student%20movement%20declares%20victory%20in%20presidential%20election&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Serbia&#39;s%20student%20movement%20declares%20victory%20in%20presidential%20election%0ASection%3A%20The%20world%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Ousted PM Sheikh Hasina fails to cross into Bangladesh</h3>
+          <p class="gist">Tension grips Bangladesh&#39;s border with India ahead of Sheikh Hasina&#39;s return as Awami League supporters face off with security forces. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: center, government-funded">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile. <span class="gist-credit">BBC</span> Former Bangladeshi Prime Minister Sheikh Hasina arrived at the border but was turned back, she says. <span class="gist-credit">Deutsche Welle</span> She has planned to try again next month. <span class="gist-credit">RT</span></p>
+          <p>Dhaka insists she will be arrested if she enters the country. <span class="gist-credit">Deutsche Welle</span> The Bangladeshi authorities locked the gates at the Petrapole-Benapole border crossing and blocked entry using containers, Hasina told reporters after coming out of the immigration point, adding that she was unwilling to put the lives of her supporters at risk. <span class="gist-credit">RT</span> &quot;I will try again, again and again, next month,&quot; she said. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&amp;amp;at_campaign=rss" target="_blank" rel="noopener"><span class="who">BBC</span>Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/india/650658-hasina-bangladesh-return-blocked/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Former Bangladesh PM turned away at border, vows to try again</a></li>
+              <li><a href="https://www.dw.com/en/ousted-pm-sheikh-hasina-fails-to-cross-into-bangladesh/a-80302475?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener"><span class="who">Deutsche Welle</span>Ousted PM Sheikh Hasina fails to cross into Bangladesh</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Ousted%20PM%20Sheikh%20Hasina%20fails%20to%20cross%20into%20Bangladesh&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Ousted%20PM%20Sheikh%20Hasina%20fails%20to%20cross%20into%20Bangladesh%0ASection%3A%20The%20world%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Putin blames malfunction, accepts responsibility for Russian missile incursion into Finland</h3>
+          <p class="gist">Russian. President Vladimir Putin told his Finnish counterpart Alexander Stubb that a Russian cruise missile shot down last week over central Finland had entered the Nordic country&#39;s airspace due to a &quot;technical malfunction&quot;, Finland&#39;s presidency said Monday. The incident triggered diplomatic objections among NATO and European allies and led Finland to summon Russia&#39;s ambassador. <span class="gist-credit">France 24</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: government-funded">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>President Vladimir Putin hosted Slovak PM Robert Fico in Moscow. <span class="gist-credit">Deutsche Welle</span> &quot;I informed my colleague that the incident was, of course, unintentional,&quot; Putin said. <span class="gist-credit">RT</span> The air-launched Kh-101 missile had veered off its designated course, he explained. <span class="gist-credit">RT</span></p>
+          <p>The Russian president assured Stubb that Moscow would complete its investigation and do everything in its power to prevent similar incidents in the future. <span class="gist-credit">RT</span> &quot;We understand our responsibility and how serious this incident is,&quot; Putin stated. <span class="gist-credit">RT</span> Putin also acknowledged that a Russian An-124 military transport aircraft had briefly violated Finnish airspace on December 25 before correcting its course. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland</a></li>
+              <li><a href="https://rt-english.com/russia/650714-putin-finland-missile-unintentional/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Putin comments on missile shot down over Finland (VIDEO)</a></li>
+              <li><a href="https://www.dw.com/en/putin-apologizes-to-finland-for-russian-missile-incursion/a-80309654?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener"><span class="who">Deutsche Welle</span>Putin &#39;apologizes&#39; to Finland for Russian missile incursion</a></li>
+              <li><a href="https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says" target="_blank" rel="noopener"><span class="who">France 24</span>Putin blames &#39;malfunction&#39;, accepts &#39;responsibility&#39; for Russian missile incursion into Finland</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Putin%20blames%20malfunction%2C%20accepts%20responsibility%20for%20Russian%20missile%20incursion%20i&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Putin%20blames%20malfunction%2C%20accepts%20responsibility%20for%20Russian%20missile%20incursion%20into%20Finland%0ASection%3A%20The%20world%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Germany planning to use Poland and Romania as &#39;human shields&#39;, Russian intel</h3>
+          <p class="gist">Germany&#39;s proposed radar system will turn Poland and Romania into &quot;human shields,&quot; Russia&#39;s Foreign Intelligence Service has warned. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: government-funded">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>Earlier this month, several Western media outlets reported that Berlin was holding talks with Warsaw and Bucharest on the possible deployment of German-Israeli TRL-4D LR radar stations in the two countries. <span class="gist-credit">RT</span> Polish Foreign Minister Radoslaw Sikorski, a prominent Russia hawk, has also repeatedly urged NATO to begin shooting down Russian missiles and drones over Ukraine. <span class="gist-credit">RT</span> The proposed deployments are ultimately intended to push Germany&#39;s missile defense perimeter farther east, away from its own borders and closer to Russia, while leaving Poland and Romania exposed to the risks, the SVR said in a statement. <span class="gist-credit">RT</span></p>
+          <p>In the event of direct armed NATO aggression against Russia, retaliatory strikes will target these radars, that is, the territory of Poland and Romania. <span class="gist-credit">RT</span> It is obvious that Berlin is building its security at the expense of less valuable allies, using them as a human shield. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/russia/650723-germany-poland-romania-human-shields-svr/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Germany planning to use Poland and Romania as &#39;human shields&#39; – Russian intel</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Germany%20planning%20to%20use%20Poland%20and%20Romania%20as%20&#39;human%20shields&#39;%2C%20Russian%20intel&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Germany%20planning%20to%20use%20Poland%20and%20Romania%20as%20&#39;human%20shields&#39;%2C%20Russian%20intel%0ASection%3A%20The%20world%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Thailand&#39;s Supreme Court suspends 25 senators in alleged vote-rigging case</h3>
+          <p class="gist">The Election Commission accused 77 people of colluding to buy and rig votes in the 2024 Senate election. <span class="gist-credit">Al Jazeera</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: government-funded">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Thailand&#39;s Supreme Court suspends 25 senators in alleged vote-rigging case</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Thailand&#39;s%20Supreme%20Court%20suspends%2025%20senators%20in%20alleged%20vote-rigging%20case&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Thailand&#39;s%20Supreme%20Court%20suspends%2025%20senators%20in%20alleged%20vote-rigging%20case%0ASection%3A%20The%20world%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="nation">
+      <h2><span>The nation</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">6 People Are Injured in Shooting at Sikh Temple in California</h3>
+          <p class="gist">Six people have been injured and one suspect has been detained following a shooting at a Sikh temple in Lathrop, California, officials said. <span class="gist-credit">RT</span></p>
+          
+      <p class="spread" aria-label="Covered by 4 outlets: left, right, government-funded">
+        <span class="spread-label">Covered by 4 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 4 outlets across the left and right.</p>
+          
+        <div class="account">
+          <p>The authorities detained one person but have not established a connection to the shooting, in Northern California. <span class="gist-credit">The New York Times</span> The severity of the victims&#39; injuries was not immediately clear. <span class="gist-credit">The New York Times</span> The San Joaquin County Sheriff&#39;s Office said officers responded to an incident on Sunday in French Camp, around 70 miles east of San Francisco. <span class="gist-credit">RT</span></p>
+          <p>According to local media, the shooting occurred at Gurdwara Sri Guru Hargobind Sahib Ji on Manthey Road. <span class="gist-credit">RT</span> Named after the sixth Sikh guru, the temple serves the local Sikh community, hosting religious services and offering free communal meals. <span class="gist-credit">RT</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (4)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.nytimes.com/2026/12/27/us/california-sikh-temple-shooting-french-camp.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>6 People Are Injured in Shooting at Sikh Temple in California</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/2nd-amendment/2026/12/28/gun-control-fail-six-wounded-in-california-sikh-temple-mass-shooting/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Gun Control Fail: Six Wounded in California Sikh Temple Mass Shooting</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured?traffic_source=rss" target="_blank" rel="noopener"><span class="who">Al Jazeera</span>Sikh temple shooting in California leaves multiple injured</a></li>
+              <li><a href="https://rt-english.com/news/650638-california-sikh-temple-shooting/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>Six injured in shooting at Sikh temple in California (VIDEO)</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%206%20People%20Are%20Injured%20in%20Shooting%20at%20Sikh%20Temple%20in%20California&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%206%20People%20Are%20Injured%20in%20Shooting%20at%20Sikh%20Temple%20in%20California%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Scoop: Vance and Bessent told Iran direct talks needed to avoid escalation</h3>
+          <p class="gist">President Vance and Treasury Secretary Scott Bessent sent a written message to Iran earlier this month proposing direct talks &quot;within days&quot; in order &quot;to avoid escalation,&quot; according to a copy of the message obtained by Axios and a source briefed on its contents. <span class="gist-credit">Axios</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: center, right, government-funded">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip on" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the center and right.</p>
+          
+        <div class="account">
+          <p>Washington has reportedly demanded that Tehran drop its mediators and establish contact within several days to avoid renewed hostilities. <span class="gist-credit">RT</span> Why it matters: The message, which hasn&#39;t been previously reported, appears to be a last-ditch effort by the administration to break the diplomatic stalemate with Iran and avoid a resumption of the war. <span class="gist-credit">Axios</span> The US has proposed that Iran dispense with mediators and resume direct negotiations in an effort to break the diplomatic deadlock and avoid further escalation, Reuters and Axios reported on Sunday. <span class="gist-credit">RT</span></p>
+          <p>Iran has been reluctant to engage in face-to-face talks, arguing that Washington must first demonstrate good faith, given that US. <span class="gist-credit">RT</span> Driving the news: The message was drafted after two meetings Vance and Bessent held at the White House on Dec. <span class="gist-credit">Axios</span> The first meeting, with senior Emirati and Qatari officials, focused on coordinating communication channels with Iran and brainstorming ways to advance negotiations. <span class="gist-credit">Axios</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.axios.com/2026/12/27/vance-bessent-iran-direct-talks" target="_blank" rel="noopener"><span class="who">Axios</span>Scoop: Vance and Bessent told Iran direct talks needed &quot;to avoid escalation&quot;</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/politics/2026/12/27/vance-bessent-sent-iran-secret-letter-urging-direct-talks-avoid-escalation/" target="_blank" rel="noopener"><span class="who">Breitbart</span>Vance, Bessent Sent Iran Secret Letter Urging Direct Talks &#39;Within Days&#39; to Avoid Escalation</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">government-funded outlets</p>
+            <ul>
+              <li><a href="https://rt-english.com/news/650637-us-offers-direct-talks-iran/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=RSS" target="_blank" rel="noopener"><span class="who">RT</span>US urges Iran to resume direct talks – media</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Scoop%3A%20Vance%20and%20Bessent%20told%20Iran%20direct%20talks%20needed%20to%20avoid%20escalation&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Scoop%3A%20Vance%20and%20Bessent%20told%20Iran%20direct%20talks%20needed%20to%20avoid%20escalation%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Taiwan asserts autonomy after Trump refers to island as &#39;China&#39;</h3>
+          <p class="gist">President Trump has said twice that Taiwan is a part of China. <span class="gist-credit">The New York Times</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, center">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and center.</p>
+          
+        <div class="account">
+          <p>Taiwan&#39;s Ministry of Foreign Affairs (MOFA) criticized. <span class="gist-credit">The Hill</span> President Donald Trump&#39;s warming ties with Beijing have raised doubts about U.S. support for Taipei. <span class="gist-credit">The Washington Post</span></p>
+          <p>That goes against a half-century of U.S. policy and reinforces the Chinese Communist Party&#39;s claims to the democratic island. <span class="gist-credit">The New York Times</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.washingtonpost.com/world/2026/12/28/taiwan-rebukes-trump-over-remarks-suggesting-island-is-part-china/" target="_blank" rel="noopener"><span class="who">The Washington Post</span>Taiwan admonishes Trump for reference to island as part of China</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/28/us/politics/trump-taiwan-china.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Trump&#39;s Remarks on Taiwan Hint at Major Policy Change</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/policy/international/6304577-taiwan-mofa-criticizes-trump/" target="_blank" rel="noopener"><span class="who">The Hill</span>Taiwan asserts autonomy after Trump refers to island as &#39;China&#39;</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Taiwan%20asserts%20autonomy%20after%20Trump%20refers%20to%20island%20as%20&#39;China&#39;&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Taiwan%20asserts%20autonomy%20after%20Trump%20refers%20to%20island%20as%20&#39;China&#39;%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Trump administration asks Supreme Court to lift block on homelessness program overhaul</h3>
+          <p class="gist">The Trump administration asked the Supreme Court on Monday to pause a lower court order that blocks the Department of Housing and Urban Development&#39;s (HUD) attempted overhaul of its $4 billion homelessness grant program. <span class="gist-credit">The Hill</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, center">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and center.</p>
+          
+        <div class="account">
+          <p>Officials say shifting money from permanent housing to treatment and other priorities will help. <span class="gist-credit">The Washington Post</span> A federal judge in Rhode Island blocked the administration&#39;s efforts to shift aid away from housing subsidies in favor of treatment for mental illness and addiction. <span class="gist-credit">The New York Times</span></p>
+          <p>Advocates argue it will put people on the street. <span class="gist-credit">The Washington Post</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.washingtonpost.com/politics/2026/12/28/trump-administration-asks-supreme-court-allow-overhaul-homeless-policy/" target="_blank" rel="noopener"><span class="who">The Washington Post</span>Trump administration asks Supreme Court to allow overhaul of homeless policy</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/28/us/politics/supreme-court-trump-homelessness.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Trump Asks Supreme Court to Allow Changes to Homelessness Program</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/regulation/court-battles/6304400-trump-supreme-court-homelessness-program-overhaul/" target="_blank" rel="noopener"><span class="who">The Hill</span>Trump administration asks Supreme Court to lift block on homelessness program overhaul</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Trump%20administration%20asks%20Supreme%20Court%20to%20lift%20block%20on%20homelessness%20program%20ov&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Trump%20administration%20asks%20Supreme%20Court%20to%20lift%20block%20on%20homelessness%20program%20overhaul%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Trump says he&#39;ll let chip export bill move forward but won&#39;t sign it</h3>
+          <p class="gist">Trump on Sunday said he will not sign an export control bill aimed at China, just days after saying that he would. <span class="gist-credit">Axios</span></p>
+          
+      <p class="spread" aria-label="Covered by 3 outlets: left, center">
+        <span class="spread-label">Covered by 3 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-confirmed"><span class="sure-label">How sure is this?</span> Confirmed by 3 outlets across the left and center.</p>
+          
+        <div class="account">
+          <p>Congress unanimously, but Trump called it unnecessary and harmful to relations with China. <span class="gist-credit">The Washington Post</span> The legislation, which was approved by an overwhelming bipartisan majority, is expected to become law without the president&#39;s signature. <span class="gist-credit">The New York Times</span> The big picture: The White House believes that the legislation could lead to World War III, according to a message recently sent on Trump&#39;s behalf and obtained by Axios. <span class="gist-credit">Axios</span></p>
+          <p>Specifically, it is concerned that the bill may prompt China to attack Taiwan, where almost all of the world&#39;s advanced AI chips are made. <span class="gist-credit">Axios</span> Catch up quick: The Export Controls Modernization Act passed. <span class="gist-credit">Axios</span> In addition to new chip sale restrictions, the bill would increase congressional oversight of the U.S. Commerce Department&#39;s licensing decisions. <span class="gist-credit">Axios</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (3)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.washingtonpost.com/politics/2026/12/27/trump-let-chip-export-restrictions-become-law-without-his-signature/" target="_blank" rel="noopener"><span class="who">The Washington Post</span>Trump to let chip export restrictions become law without his signature</a></li>
+              <li><a href="https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>Trump Says He Will Not Sign A.I. Chip Bill</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://www.axios.com/2026/12/27/trump-chip-exports-china-bill" target="_blank" rel="noopener"><span class="who">Axios</span>Trump says he&#39;ll let chip export bill &quot;move forward&quot; but won&#39;t sign it</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Trump%20says%20he&#39;ll%20let%20chip%20export%20bill%20move%20forward%20but%20won&#39;t%20sign%20it&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Trump%20says%20he&#39;ll%20let%20chip%20export%20bill%20move%20forward%20but%20won&#39;t%20sign%20it%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">French President Macron Condemns America&#39;s Limited Strikes on Cuba as Contravening International Law</h3>
+          <p class="gist">French President Emmanuel Macron said that the U.S. military strike on Iran &quot;was carried out in violation of international law&quot;. <span class="gist-credit">Breitbart</span></p>
+          
+      <p class="spread" aria-label="Covered by 2 outlets: left, right">
+        <span class="spread-label">Covered by 2 outlets</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Mandel Ngan/AFP via Getty Images French. <span class="gist-credit">The Daily Beast</span> President Donald Trump&#39;s bombing of Cuba and called on the U.S. to &quot;exercise restraint.&quot; <span class="gist-credit">The Daily Beast</span> Opposition leader Marine Le Pen also condemned the strikes on Cuba, suggesting they may have violated International law. <span class="gist-credit">Breitbart</span></p>
+          <p>We deplore it because we know from experience that military intervention never brings about the change that only the people themselves can achieve,&quot; Macron wrote in a statement on X. <span class="gist-credit">The Daily Beast</span> The strike marks the first time that the U.S. has conducted direct military action in Cuba since the Bay of Pigs Invasion in 1961. <span class="gist-credit">The Daily Beast</span> &quot;We recognize the Cuban people&#39;s aspirations for freedom and prosperity and call on the regime in Havana to respect them,&quot; Macron continued. <span class="gist-credit">The Daily Beast</span></p>
+        </div>
+          
+          
+          
+        <div class="block block-framing">
+          <h4>Same thing, different words</h4>
+          <dl class="framing">
+            <dt>military strikes</dt>
+            <dd><span class="who">the left</span> <b>bombing</b><span class="sep"></span><span class="who">the right</span> <b>strike</b></dd>
+          </dl>
+        </div>
+          
+        <details class="sources">
+          <summary>Sources (2)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.thedailybeast.com/french-president-macron-torches-trump-for-bombing-cuba-ally" target="_blank" rel="noopener"><span class="who">The Daily Beast</span>French President Macron Torches Trump for Bombing Cuba Ally</a></li>
+            </ul>
+          </div>
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.breitbart.com/europe/2026/12/28/frances-macron-and-le-pen-condemn-americas-limited-strikes-on-cuba-as-contravening-international-law/" target="_blank" rel="noopener"><span class="who">Breitbart</span>French President Macron Condemns America&#39;s Limited Strikes on Cuba as Contravening &#39;International Law&#39;</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20French%20President%20Macron%20Condemns%20America&#39;s%20Limited%20Strikes%20on%20Cuba%20as%20Contraveni&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20French%20President%20Macron%20Condemns%20America&#39;s%20Limited%20Strikes%20on%20Cuba%20as%20Contravening%20International%20Law%0ASection%3A%20The%20nation%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="justice">
+      <h2><span>Courts and justice</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">California says you can sue an immigration agent who violates your rights</h3>
+          <p class="gist">California&#39;s No Kings Act empowers people to sue individual immigration agents over alleged civil rights violations. The Trump administration has sued to overturn other state laws aimed at checking federal officers. <span class="gist-credit">CalMatters</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>Javier Ramirez says words to that effect are what he heard right before immigration agents, who had entered his junk car lot business in Montebello, forced him to the ground and pressed a knee against his face. <span class="gist-credit">CalMatters</span> The claims by Ramirez, a U.S. citizen, are contained in a federal lawsuit filed in the Central District of California and reference a newly signed law by Gov. Gavin Newsom that allows people to sue agents individually. <span class="gist-credit">CalMatters</span> That summer, in Los Angeles, escalating federal immigration sweeps triggered street protests and a federal military deployment. <span class="gist-credit">CalMatters</span></p>
+          <p>The surge prompted California lawmakers to try to rein in federal immigration enforcement with new laws over the past two years. <span class="gist-credit">CalMatters</span> An 1871 federal civil rights law allows people to sue state and local police who violate their constitutional rights, but it doesn&#39;t cover federal agents. <span class="gist-credit">CalMatters</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://calmatters.org/justice/2026/12/no-kings-act-cases/?utm_medium=rss&amp;#038;utm_source=base_feed&amp;#038;utm_campaign=public_feed" target="_blank" rel="noopener"><span class="who">CalMatters</span>California says you can sue an immigration agent who violates your rights. Will it hold up in court?</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20California%20says%20you%20can%20sue%20an%20immigration%20agent%20who%20violates%20your%20rights&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20California%20says%20you%20can%20sue%20an%20immigration%20agent%20who%20violates%20your%20rights%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">DC Circuit denies Trump request to halt reinstatement of transgender troops</h3>
+          <p class="gist">A federal appeals court declined to pause an order reinstating a group of transgender troops who sued the Trump administration over its policy banning trans people from the military, a legal dispute that the Supreme Court could take up in the near future. A three-judge panel on the U.S. Court of Appeals for the D.C. <span class="gist-credit">Washington Examiner</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: right">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip on" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+        <div class="account">
+          <p>The Department of Justice argued that the federal district court had modified its earlier injunction by requiring the reinstatements and allowing the group of troops to serve as their preferred gender identity, and that the D.C. Circuit could halt the new order. <span class="gist-credit">Washington Examiner</span> In June, the D.C. Circuit ruled 2-1 against the Trump administration&#39;s policy barring transgender people from the military, but limited the ruling to people already serving in the military. <span class="gist-credit">Washington Examiner</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the right</p>
+            <ul>
+              <li><a href="https://www.washingtonexaminer.com/news/justice/4845500/dc-circuit-denies-trump-request-halt-reinstatement-transgender-troops/" target="_blank" rel="noopener"><span class="who">Washington Examiner</span>DC Circuit denies Trump request to halt reinstatement of transgender troops</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20DC%20Circuit%20denies%20Trump%20request%20to%20halt%20reinstatement%20of%20transgender%20troops&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20DC%20Circuit%20denies%20Trump%20request%20to%20halt%20reinstatement%20of%20transgender%20troops%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">How Transgender Sports Rules Could End Up Back at the Supreme Court</h3>
+          <p class="gist">Judges recently blocked ballot measures barring transgender girls from girls&#39; sports teams, but advocates for the laws think they could ultimately prevail. <span class="gist-credit">The New York Times</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: left">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.nytimes.com/2026/12/28/us/politics/transgender-sports-supreme-court.html" target="_blank" rel="noopener"><span class="who">The New York Times</span>How Transgender Sports Rules Could End Up Back at the Supreme Court</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20How%20Transgender%20Sports%20Rules%20Could%20End%20Up%20Back%20at%20the%20Supreme%20Court&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20How%20Transgender%20Sports%20Rules%20Could%20End%20Up%20Back%20at%20the%20Supreme%20Court%0ASection%3A%20Courts%20and%20justice%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="health">
+      <h2><span>Health</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Book Review: Tales of Improbable Recovery From Brain Injuries</h3>
+          <p class="gist">In his memoir &quot;How to Use a Fork,&quot; neurologist Orlando Swayne spotlights the improbable recoveries of patients from traumatic brain injuries and the scientific breakthroughs that made them possible, using his case studies as jumping-off points for analysis of the brain&#39;s quirks and astounding plasticity. <span class="gist-credit">Undark</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://undark.org/2026/12/28/book-review-improbable-recovery-brain-injuries/" target="_blank" rel="noopener"><span class="who">Undark</span>Book Review: Tales of Improbable Recovery From Brain Injuries</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Book%20Review%3A%20Tales%20of%20Improbable%20Recovery%20From%20Brain%20Injuries&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Book%20Review%3A%20Tales%20of%20Improbable%20Recovery%20From%20Brain%20Injuries%0ASection%3A%20Health%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">How Foreign Aid Cuts Disrupted Mozambique&#39;s Tuberculosis Fight</h3>
+          <p class="gist">In Mozambique&#39;s Sofala Province, cuts to foreign aid in 2025 left many tuberculosis patients, and the community activists who help care for them, in the lurch. Following pauses in tracing and treatment, some residents never received diagnoses. Others developed antibiotic resistance. <span class="gist-credit">Undark</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://undark.org/2026/12/28/foreign-aid-cuts-disrupted-mozambique-tuberculosis-fight/" target="_blank" rel="noopener"><span class="who">Undark</span>How Foreign Aid Cuts Disrupted Mozambique&#39;s Tuberculosis Fight</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20How%20Foreign%20Aid%20Cuts%20Disrupted%20Mozambique&#39;s%20Tuberculosis%20Fight&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20How%20Foreign%20Aid%20Cuts%20Disrupted%20Mozambique&#39;s%20Tuberculosis%20Fight%0ASection%3A%20Health%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Doctors describe their own distress trying to treat immigrant patients fearful of ICE</h3>
+          <p class="gist">ICE raids on immigrant communities have disrupted healthcare. <span class="gist-credit">NPR</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: left">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip on" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the left</p>
+            <ul>
+              <li><a href="https://www.npr.org/2026/12/28/nx-s1-6084175/ice-immigration-raids-denver-primary-care-doctors-moral-injury" target="_blank" rel="noopener"><span class="who">NPR</span>Doctors describe their own distress trying to treat immigrant patients fearful of ICE</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Doctors%20describe%20their%20own%20distress%20trying%20to%20treat%20immigrant%20patients%20fearful%20o&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Doctors%20describe%20their%20own%20distress%20trying%20to%20treat%20immigrant%20patients%20fearful%20of%20ICE%0ASection%3A%20Health%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="science">
+      <h2><span>Science</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">The Value of Real-World Research in the Age of AI</h3>
+          <p class="gist">Opinion | AI is now tackling theoretical math, a field long associated with brilliance. But there is also beauty in studying how things work in the real world, something that is still hard for machines to do. Hiring, funding, and award decisions need to recognize that brilliance also lies in applied research. <span class="gist-credit">Undark</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://undark.org/2026/12/28/opinion-value-real-world-research-ai/" target="_blank" rel="noopener"><span class="who">Undark</span>The Value of Real-World Research in the Age of AI</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20The%20Value%20of%20Real-World%20Research%20in%20the%20Age%20of%20AI&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20The%20Value%20of%20Real-World%20Research%20in%20the%20Age%20of%20AI%0ASection%3A%20Science%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="climate">
+      <h2><span>Climate and land</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Life Near America&#39;s Deadliest Coal Plant</h3>
+          <p class="gist">Unprotected: Ninth in a series about the Trump administration&#39;s dismantling of environmental safeguards, and the consequences for public health. ST. LOUIS, When 8-year-old Ava Cole woke up the morning of Oct. 28, it felt like a monster was gripping her chest. She struggled to breathe, couldn&#39;t stop coughing and barely managed to get up. <span class="gist-credit">Inside Climate News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://insideclimatenews.org/news/28122026/life-near-americas-deadliest-coal-plant/" target="_blank" rel="noopener"><span class="who">Inside Climate News</span>Life Near America&#39;s Deadliest Coal Plant</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Life%20Near%20America&#39;s%20Deadliest%20Coal%20Plant&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Life%20Near%20America&#39;s%20Deadliest%20Coal%20Plant%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Immigration Enforcement action Undermines a $20 Million Bid to Revive Texas Fishery</h3>
+          <p class="gist">The Resistance, Part 4: Diane Wilson, the renowned Texas environmental activist, wanted to help bring back the local oyster industry with $20 million from the proceeds of her settlement with a giant petrochemical plant that had polluted Lavaca Bay. It hasn&#39;t been easy. <span class="gist-credit">Inside Climate News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://insideclimatenews.org/news/28122026/immigration-crackdown-undermines-a-20-million-bid-to-revive-texas-fishery/" target="_blank" rel="noopener"><span class="who">Inside Climate News</span>Immigration Crackdown Undermines a $20 Million Bid to Revive Texas Fishery</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Immigration%20Enforcement%20action%20Undermines%20a%20%2420%20Million%20Bid%20to%20Revive%20Texas%20Fish&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Immigration%20Enforcement%20action%20Undermines%20a%20%2420%20Million%20Bid%20to%20Revive%20Texas%20Fishery%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">What we can learn from a stranded whale</h3>
+          <p class="gist">Fifty-five years ago, Oregonians increased a beached whale. Things went differently last year. <span class="gist-credit">High Country News</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.hcn.org/issues/58-12/what-we-can-learn-from-a-stranded-whale/" target="_blank" rel="noopener"><span class="who">High Country News</span>What we can learn from a stranded whale</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20What%20we%20can%20learn%20from%20a%20stranded%20whale&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20What%20we%20can%20learn%20from%20a%20stranded%20whale%0ASection%3A%20Climate%20and%20land%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="technology">
+      <h2><span>Technology</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">How We Made a Riso-Printed Zine</h3>
+          <p class="gist">We&#39;ve always been interested in the way things work, and in showing our readers as much of our process as we can. We&#39;ve also been interested in making sure our journalism and work lives in as many formats as possible, and have always loved print media. Earlier this year, we decided to make our first print product, a zine about the surveillance technology powering ICE&#39;s mass deportation campaign. <span class="gist-credit">404 Media</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://www.404media.co/how-we-made-a-riso-printed-zine/" target="_blank" rel="noopener"><span class="who">404 Media</span>How We Made a Riso-Printed Zine</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20How%20We%20Made%20a%20Riso-Printed%20Zine&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20How%20We%20Made%20a%20Riso-Printed%20Zine%0ASection%3A%20Technology%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">China&#39;s AI data center boom is drawing in non-tech companies, and debt</h3>
+          <p class="gist">As economy slows, traditional businesses from toys to textiles are loading up on debt to chase the computing boom, risking wasted capital and unused hardware capacity. <span class="gist-credit">Rest of World</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: independent">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip on" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">independent outlets</p>
+            <ul>
+              <li><a href="https://restofworld.org/2026/chinas-ai-data-center-boom-is-drawing-in-non-tech-companies-and-debt/?utm_source=rss&amp;amp;utm_medium=rss&amp;amp;utm_campaign=feeds" target="_blank" rel="noopener"><span class="who">Rest of World</span>China&#39;s AI data center boom is drawing in non-tech companies — and debt</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20China&#39;s%20AI%20data%20center%20boom%20is%20drawing%20in%20non-tech%20companies%2C%20and%20debt&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20China&#39;s%20AI%20data%20center%20boom%20is%20drawing%20in%20non-tech%20companies%2C%20and%20debt%0ASection%3A%20Technology%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="money">
+      <h2><span>Work and money</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Trump says Fed a bigger enemy to US than China, Russia</h3>
+          <p class="gist">President. Trump on Sunday again criticized the Federal Reserve for raising interest rates, calling the central bank a greater enemy to the U.S. than China or Russia. <span class="gist-credit">The Hill</span></p>
+          
+      <p class="spread" aria-label="Covered by 1 outlet: center">
+        <span class="spread-label">Covered by 1 outlet</span>
+        <span class="chips"><span class="chip" aria-hidden="true">Left</span><span class="chip on" aria-hidden="true">Center</span><span class="chip" aria-hidden="true">Right</span><span class="chip" aria-hidden="true">Government-funded</span><span class="chip" aria-hidden="true">Independent</span></span>
+      </p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          <p class="sure sure-single"><span class="sure-label">How sure is this?</span> Only one outlet has reported this so far.</p>
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">the center</p>
+            <ul>
+              <li><a href="https://thehill.com/homenews/administration/6304545-trump-federal-reserve-interest-rates-china-russia/" target="_blank" rel="noopener"><span class="who">The Hill</span>Trump says Fed a bigger enemy to US than China, Russia</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Trump%20says%20Fed%20a%20bigger%20enemy%20to%20US%20than%20China%2C%20Russia&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Trump%20says%20Fed%20a%20bigger%20enemy%20to%20US%20than%20China%2C%20Russia%0ASection%3A%20Work%20and%20money%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="local">
+      <h2><span>Local: Gilpin County and the foothills</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Five years after the Marshall Fire, more than 80% of destroyed homes have been rebuilt</h3>
+          <p class="gist">Rebuilding has been faster than after two of California&#39;s most destructive wildfires, but progress has been uneven across Boulder County. In unincorporated areas, just over half of the destroyed homes have been rebuilt. <span class="gist-credit">Boulder Reporting Lab</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Boulder Reporting Lab</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>1, 902 homes, or about 83%, had received certificates of occupancy, clearing them for people to move in, according to Boulder County data. <span class="gist-credit">Boulder Reporting Lab</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">local outlets</p>
+            <ul>
+              <li><a href="https://boulderreportinglab.org/2026/12/27/five-years-after-the-marshall-fire-more-than-80-of-destroyed-homes-have-been-rebuilt/" target="_blank" rel="noopener"><span class="who">Boulder Reporting Lab</span>Five years after the Marshall Fire, more than 80% of destroyed homes have been rebuilt</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Five%20years%20after%20the%20Marshall%20Fire%2C%20more%20than%2080%25%20of%20destroyed%20homes%20have%20been%20r&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Five%20years%20after%20the%20Marshall%20Fire%2C%20more%20than%2080%25%20of%20destroyed%20homes%20have%20been%20rebuilt%0ASection%3A%20Local%3A%20Gilpin%20County%20and%20the%20foothills%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Boulder County New Year&#39;s Eve guide: 31 ways to ring in 2027</h3>
+          <p class="gist">From a 1970s supper club and a night of bluegrass to plate smashing and a little intergalactic bureaucracy, here&#39;s what&#39;s happening Dec. 31. <span class="gist-credit">Boulder Reporting Lab</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Boulder Reporting Lab</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>You could spend the last day of 2026 smashing plates in Longmont, learning to cook like it&#39;s 1976 in Boulder or dancing to funk in the mountains above town. <span class="gist-credit">Boulder Reporting Lab</span> You could also be home in bed by 9 p. <span class="gist-credit">Boulder Reporting Lab</span></p>
+          <p>Boulder Early Celebration at Rosetta Hall Rosetta Hall (1109 Walnut St.), 5-8 p. <span class="gist-credit">Boulder Reporting Lab</span> Ring in the new year before bedtime with a three-course dinner for adults, a kids&#39; buffet and an early ball drop. <span class="gist-credit">Boulder Reporting Lab</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">local outlets</p>
+            <ul>
+              <li><a href="https://boulderreportinglab.org/2026/12/27/boulder-county-new-years-eve-guide-31-ways-to-ring-in-2027/" target="_blank" rel="noopener"><span class="who">Boulder Reporting Lab</span>Boulder County New Year&#39;s Eve guide: 31 ways to ring in 2027</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Boulder%20County%20New%20Year&#39;s%20Eve%20guide%3A%2031%20ways%20to%20ring%20in%202027&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Boulder%20County%20New%20Year&#39;s%20Eve%20guide%3A%2031%20ways%20to%20ring%20in%202027%0ASection%3A%20Local%3A%20Gilpin%20County%20and%20the%20foothills%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+    <section class="section" id="good">
+      <h2><span>Good news</span></h2>
+      
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Volunteering in America Surges to Highest Rate on Record According to Two-Year Study</h3>
+          <p class="gist">While compiling a 2-year survey, researchers found that 83.8 million Americans volunteered through an organization in 2025, the strongest year for formal volunteering in the country&#39;s recorded history. <span class="gist-credit">Good News Network</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Good News Network</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.goodnewsnetwork.org/2025-saw-more-americans-than-ever-recorded-formally-volunteer-1-in-3/" target="_blank" rel="noopener"><span class="who">Good News Network</span>Volunteering in America Surges to Highest Rate on Record According to Two-Year Study</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Volunteering%20in%20America%20Surges%20to%20Highest%20Rate%20on%20Record%20According%20to%20Two-Year%20S&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Volunteering%20in%20America%20Surges%20to%20Highest%20Rate%20on%20Record%20According%20to%20Two-Year%20Study%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">2026 was filled with a whole lot of good news, these were your top stories of the year</h3>
+          <p class="gist">From the planet to animals, and neighbors doing good, these were your favorite good news stories from 2026. <span class="gist-credit">Good Good Good</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Good Good Good</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.goodgoodgood.co/articles/top-good-news-stories-2026" target="_blank" rel="noopener"><span class="who">Good Good Good</span>2026 was filled with a whole lot of good news — these were your top stories of the year</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%202026%20was%20filled%20with%20a%20whole%20lot%20of%20good%20news%2C%20these%20were%20your%20top%20stories%20of%20th&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%202026%20was%20filled%20with%20a%20whole%20lot%20of%20good%20news%2C%20these%20were%20your%20top%20stories%20of%20the%20year%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">Woman and Her Dog Rescued by Neighbor After Getting Swarmed by Coyotes</h3>
+          <p class="gist">&quot;I could have been Jack the Ripper and she was getting in,&quot; said the motorist who saved a woman and her dog from an impending coyote attack. <span class="gist-credit">Good News Network</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by Good News Network</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.goodnewsnetwork.org/woman-and-her-dog-rescued-by-neighbor-after-getting-swarmed-by-coyotes/" target="_blank" rel="noopener"><span class="who">Good News Network</span>Woman and Her Dog Rescued by Neighbor After Getting Swarmed by Coyotes</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20Woman%20and%20Her%20Dog%20Rescued%20by%20Neighbor%20After%20Getting%20Swarmed%20by%20Coyotes&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20Woman%20and%20Her%20Dog%20Rescued%20by%20Neighbor%20After%20Getting%20Swarmed%20by%20Coyotes%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">The Great Bubble Barrier: bubble curtains are intercepting 86 percent of river plastic</h3>
+          <p class="gist">BY THE OPTIMIST Daily EDITORIAL Team Welcome to the Best of 2026, starting with the stories our readers came back to again and again this year: the ones about the planet. Ecosystems that had been written off made real comebacks in 2026, and the people behind those recoveries rarely relied on one fix. <span class="gist-credit">The Optimist Daily</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by The Optimist Daily</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+        <div class="account">
+          <p>Rivers are how plastic gets to the ocean. <span class="gist-credit">The Optimist Daily</span> The Great Bubble Barrier, a Dutch company, built a technology to do exactly that. <span class="gist-credit">The Optimist Daily</span></p>
+          <p>Installed diagonally across the river&#39;s flow, the current naturally carries floating plastic and material suspended lower in the water column to a collection point at the bank. <span class="gist-credit">The Optimist Daily</span></p>
+        </div>
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.optimistdaily.com/2026/12/the-great-bubble-barrier-bubble-curtains-are-intercepting-86-percent-of-river-plastic-2/" target="_blank" rel="noopener"><span class="who">The Optimist Daily</span>The Great Bubble Barrier: bubble curtains are intercepting 86 percent of river plastic</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20The%20Great%20Bubble%20Barrier%3A%20bubble%20curtains%20are%20intercepting%2086%20percent%20of%20river%20p&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20The%20Great%20Bubble%20Barrier%3A%20bubble%20curtains%20are%20intercepting%2086%20percent%20of%20river%20plastic%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    <article class="story">
+      <details class="story-more">
+        <summary>
+          <h3 class="headline">How Niger restored 5 million hectares without planting a single tree</h3>
+          <p class="gist">BY THE OPTIMIST Daily EDITORIAL Team Welcome to the Best of 2026, starting with the stories our readers came back to again and again this year: the ones about the planet. Ecosystems that had been written off made real comebacks in 2026, and the people behind those recoveries rarely relied on one fix. <span class="gist-credit">The Optimist Daily</span></p>
+          
+      <p class="spread"><span class="spread-label">Reported by The Optimist Daily</span></p>
+          
+          
+          <span class="more-cue" aria-hidden="true"><span class="cue-open">More</span><span class="cue-close">Less</span></span>
+        </summary>
+        <div class="more-body">
+          
+          
+          
+          
+          
+          
+        <details class="sources">
+          <summary>Sources (1)</summary>
+          <div class="original-body">
+          <div class="camp-group">
+            <p class="also-head">good news outlets</p>
+            <ul>
+              <li><a href="https://www.optimistdaily.com/2026/12/how-niger-restored-5-million-hectares-without-planting-a-single-tree-2/" target="_blank" rel="noopener"><span class="who">The Optimist Daily</span>How Niger restored 5 million hectares without planting a single tree</a></li>
+            </ul>
+          </div></div>
+        </details>
+          <p class="feedback-link"><a href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback%3A%20How%20Niger%20restored%205%20million%20hectares%20without%20planting%20a%20single%20tree&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AStory%3A%20How%20Niger%20restored%205%20million%20hectares%20without%20planting%20a%20single%20tree%0ASection%3A%20Good%20news%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback on this story</a></p>
+        </div>
+      </details>
+    </article>
+    </section>
+
+    <div class="ending">
+      <p><strong>That’s everything for today.</strong></p>
+      <p>The next edition arrives tomorrow morning.</p>
+      <p class="archive-link"><a href="./">Earlier editions</a></p>
+      
+    <details class="colophon">
+      <summary><span>How this works, and which outlets are included</span></summary>
+      <div class="body">
+        <p>These are inputs to compare, not sources to trust. Outlets are carried across the political spectrum, including state broadcasters, precisely so that a story can be read against itself. Every outlet is labelled by lean, owner and money. Agreement across outlets that disagree is the only thing treated as evidence.</p>
+        <p>Each morning Steady reads news outlets from the left, center and right, plus
+        government-funded and independent ones. Stories that several of them covered go first.</p>
+        <p>The quotes under each story are
+        things outlets on different sides both reported, in their own words.</p>
+        <p>Headlines are reworded to remove charged language. Tap "See every outlet's headline"
+        to read the originals.</p>
+        <p>Every outlet has a political lean, and many have owners or funders with interests of
+        their own. They are listed below.</p>
+        <table>
+        <tr>
+          <td>Mother Jones</td>
+          <td><span class="lean">left</span>nonprofit, reader funded, openly progressive</td>
+        </tr>
+        <tr>
+          <td>The Daily Beast</td>
+          <td><span class="lean">left</span>IAC, commercial</td>
+        </tr>
+        <tr>
+          <td>Salon</td>
+          <td><span class="lean">left</span>commercial, openly progressive</td>
+        </tr>
+        <tr>
+          <td>The Guardian</td>
+          <td><span class="lean">center-left</span>Scott Trust, no shareholders, declared left politics</td>
+        </tr>
+        <tr>
+          <td>NPR</td>
+          <td><span class="lean">center-left</span>nonprofit network, federal funding under dispute</td>
+        </tr>
+        <tr>
+          <td>The Washington Post</td>
+          <td><span class="lean">center-left</span>Jeff Bezos, sole owner</td>
+        </tr>
+        <tr>
+          <td>The New York Times</td>
+          <td><span class="lean">center-left</span>public company, Sulzberger family control</td>
+        </tr>
+        <tr>
+          <td>CNN</td>
+          <td><span class="lean">center-left</span>Warner Bros Discovery, commercial</td>
+        </tr>
+        <tr>
+          <td>Politico</td>
+          <td><span class="lean">center-left</span>Axel Springer, commercial</td>
+        </tr>
+        <tr>
+          <td>BBC</td>
+          <td><span class="lean">center</span>UK licence fee, level set by government</td>
+        </tr>
+        <tr>
+          <td>The Hill</td>
+          <td><span class="lean">center</span>Nexstar, commercial</td>
+        </tr>
+        <tr>
+          <td>Axios</td>
+          <td><span class="lean">center</span>Cox Enterprises, commercial</td>
+        </tr>
+        <tr>
+          <td>Christian Science Monitor</td>
+          <td><span class="lean">center</span>church owned nonprofit, editorially independent</td>
+        </tr>
+        <tr>
+          <td>The Wall Street Journal</td>
+          <td><span class="lean">center-right</span>News Corp, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>Reason</td>
+          <td><span class="lean">center-right</span>nonprofit, libertarian by charter</td>
+        </tr>
+        <tr>
+          <td>National Review</td>
+          <td><span class="lean">center-right</span>nonprofit, conservative by charter</td>
+        </tr>
+        <tr>
+          <td>The Dispatch</td>
+          <td><span class="lean">center-right</span>subscriber funded, conservative</td>
+        </tr>
+        <tr>
+          <td>The Washington Times</td>
+          <td><span class="lean">center-right</span>Unification movement affiliated, conservative<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Fox News</td>
+          <td><span class="lean">right</span>Fox Corporation, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>New York Post</td>
+          <td><span class="lean">right</span>News Corp, Murdoch family</td>
+        </tr>
+        <tr>
+          <td>Washington Examiner</td>
+          <td><span class="lean">right</span>Clarity Media, Philip Anschutz</td>
+        </tr>
+        <tr>
+          <td>The Daily Wire</td>
+          <td><span class="lean">right</span>commercial, openly conservative</td>
+        </tr>
+        <tr>
+          <td>Breitbart</td>
+          <td><span class="lean">right</span>commercial, openly right wing</td>
+        </tr>
+        <tr>
+          <td>Just the News</td>
+          <td><span class="lean">right</span>commercial, conservative</td>
+        </tr>
+        <tr>
+          <td>Al Jazeera</td>
+          <td><span class="lean">state</span>funded by the government of Qatar</td>
+        </tr>
+        <tr>
+          <td>RT</td>
+          <td><span class="lean">state</span>funded by the Russian state</td>
+        </tr>
+        <tr>
+          <td>Deutsche Welle</td>
+          <td><span class="lean">state</span>funded by the German federal government</td>
+        </tr>
+        <tr>
+          <td>France 24</td>
+          <td><span class="lean">state</span>funded by the French state</td>
+        </tr>
+        <tr>
+          <td>ProPublica</td>
+          <td><span class="lean">independent</span>nonprofit, donor funded</td>
+        </tr>
+        <tr>
+          <td>Reveal</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>ICIJ</td>
+          <td><span class="lean">independent</span>nonprofit consortium</td>
+        </tr>
+        <tr>
+          <td>The Marshall Project</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>KFF Health News</td>
+          <td><span class="lean">independent</span>endowed nonprofit</td>
+        </tr>
+        <tr>
+          <td>404 Media</td>
+          <td><span class="lean">independent</span>journalist owned, subscriber funded</td>
+        </tr>
+        <tr>
+          <td>The Markup</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Rest of World</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Science News</td>
+          <td><span class="lean">independent</span>nonprofit membership society</td>
+        </tr>
+        <tr>
+          <td>Quanta</td>
+          <td><span class="lean">independent</span>Simons Foundation</td>
+        </tr>
+        <tr>
+          <td>Undark</td>
+          <td><span class="lean">independent</span>Knight Foundation, MIT program</td>
+        </tr>
+        <tr>
+          <td>Inside Climate News</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>High Country News</td>
+          <td><span class="lean">independent</span>nonprofit, reader supported</td>
+        </tr>
+        <tr>
+          <td>Votebeat</td>
+          <td><span class="lean">independent</span>nonprofit, nonpartisan by charter</td>
+        </tr>
+        <tr>
+          <td>The 19th</td>
+          <td><span class="lean">independent</span>nonprofit, gender lens</td>
+        </tr>
+        <tr>
+          <td>The Texas Tribune</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>CalMatters</td>
+          <td><span class="lean">independent</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Clear Creek Courant</td>
+          <td><span class="lean">local</span>Colorado Trust for Local News, nonprofit<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Canyon Courier</td>
+          <td><span class="lean">local</span>Colorado Trust for Local News, nonprofit<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>The Colorado Sun</td>
+          <td><span class="lean">local</span>journalist founded, now nonprofit</td>
+        </tr>
+        <tr>
+          <td>CPR News</td>
+          <td><span class="lean">local</span>Colorado Public Radio, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Colorado Newsline</td>
+          <td><span class="lean">local</span>States Newsroom, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Denverite</td>
+          <td><span class="lean">local</span>Colorado Public Radio, nonprofit</td>
+        </tr>
+        <tr>
+          <td>Boulder Reporting Lab</td>
+          <td><span class="lean">local</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Positive News</td>
+          <td><span class="lean">good</span>reader owned cooperative, UK<span class="review">Couldn’t be reached today</span></td>
+        </tr>
+        <tr>
+          <td>Reasons to be Cheerful</td>
+          <td><span class="lean">good</span>nonprofit</td>
+        </tr>
+        <tr>
+          <td>Good News Network</td>
+          <td><span class="lean">good</span>independent, commercial</td>
+        </tr>
+        <tr>
+          <td>The Optimist Daily</td>
+          <td><span class="lean">good</span>independent, reader funded</td>
+        </tr>
+        <tr>
+          <td>Good Good Good</td>
+          <td><span class="lean">good</span>independent, commercial</td>
+        </tr>
+        <tr>
+          <td>Fix the News</td>
+          <td><span class="lean">good</span>independent, reader funded</td>
+        </tr></table>
+        <p class="left-out">Outlets we couldn’t include:</p>
+        <table>
+        <tr><td>Associated Press</td><td>blocks automated access, no public feed</td></tr>
+        <tr><td>Reuters</td><td>retired its public feeds</td></tr>
+        <tr><td>Xinhua and Press TV</td><td>feeds dead, so Chinese and Iranian state lines are not represented</td></tr>
+        <tr><td>MSNBC, HuffPost, The Nation, Newsweek</td><td>feeds return nothing or refuse automated requests</td></tr>
+        <tr><td>Weekly Register-Call and The Mountain-Ear</td><td>neither publishes a public news feed, and the Mountain-Ear blocks automated reading</td></tr></table>
+      </div>
+    </details>
+    </div>
+  </main>
+  <a class="feedback-button" href="https://github.com/tupeloghost/Steady/issues/new?labels=feedback&amp;title=Feedback&amp;body=What%20I%20noticed%3A%0A%0A%0A%0A---%0AAbout%3A%20the%20page%20in%20general%0AEdition%3A%202026-12-28" target="_blank" rel="noopener">Feedback</a>
+</body>
+</html>
